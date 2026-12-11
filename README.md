@@ -1,6 +1,35 @@
-# NovelScore
+<p align="center">
+  <img src="NovelScoreApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" height="96" alt="NovelScore App Icon" />
+</p>
 
-An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music via Spotify (or exports a full-book Spotify playlist).
+<h1 align="center">NovelScore</h1>
+
+<p align="center">
+  An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music via Spotify (or exports a full-book Spotify playlist).
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/library.png" width="200" alt="Library" /><br />
+      <sub><strong>Library</strong></sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/reader-paper.png" width="200" alt="Reader (Paper)" /><br />
+      <sub><strong>Reader (Paper)</strong><br />Minimized Music Pill</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/reader-midnight.png" width="200" alt="Reader (OLED Midnight)" /><br />
+      <sub><strong>Reader (OLED Midnight)</strong><br />Expanded Soundtrack Bar</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/settings.png" width="200" alt="Settings & Reading Vibe" /><br />
+      <sub><strong>Settings</strong><br />Reading Music Vibe</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 - **EPUB Reader**: Pure-Swift ZIP & EPUB 2/3 parser with **Curl** (Apple Books–style page flip), **Fade** (sequential fade-out/fade-in), and **Scroll** reading modes, Paper/Sepia/Charcoal/true-OLED Midnight themes, chapter drawer with current-chapter highlight, and non-intrusive minimizable bottom music controls.
