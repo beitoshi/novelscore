@@ -12,22 +12,30 @@
 
 <table>
   <tr>
-    <td align="center">
-      <img src="docs/screenshots/library.png" width="200" alt="Library" /><br />
-      <sub><strong>Library</strong></sub>
+    <th width="25%" align="center">Library</th>
+    <th width="25%" align="center">Reader (Paper)</th>
+    <th width="25%" align="center">Reader (Midnight)</th>
+    <th width="25%" align="center">Settings</th>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top">
+      <img src="docs/screenshots/library.png" width="100%" alt="Library" />
     </td>
-    <td align="center">
-      <img src="docs/screenshots/reader-paper.png" width="200" alt="Reader (Paper)" /><br />
-      <sub><strong>Reader (Paper)</strong><br />Minimized Music Pill</sub>
+    <td width="25%" align="center" valign="top">
+      <img src="docs/screenshots/reader-paper.png" width="100%" alt="Reader (Paper)" />
     </td>
-    <td align="center">
-      <img src="docs/screenshots/reader-midnight.png" width="200" alt="Reader (OLED Midnight)" /><br />
-      <sub><strong>Reader (OLED Midnight)</strong><br />Expanded Soundtrack Bar</sub>
+    <td width="25%" align="center" valign="top">
+      <img src="docs/screenshots/reader-midnight.png" width="100%" alt="Reader (OLED Midnight)" />
     </td>
-    <td align="center">
-      <img src="docs/screenshots/settings.png" width="200" alt="Settings & Reading Vibe" /><br />
-      <sub><strong>Settings</strong><br />Reading Music Vibe</sub>
+    <td width="25%" align="center" valign="top">
+      <img src="docs/screenshots/settings.png" width="100%" alt="Settings & Reading Vibe" />
     </td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><sub>Bookshelf &amp; EPUB import</sub></td>
+    <td width="25%" align="center" valign="top"><sub>Minimized music pill</sub></td>
+    <td width="25%" align="center" valign="top"><sub>True OLED black &amp; controls</sub></td>
+    <td width="25%" align="center" valign="top"><sub>Reading Music Vibe presets</sub></td>
   </tr>
 </table>
 
