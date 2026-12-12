@@ -99,9 +99,15 @@ a:hover {
 .nav-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   min-height: 64px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .brand {
@@ -139,12 +145,6 @@ a:hover {
 .brand-mark span:nth-child(1) { height: 9px; opacity: 0.78; }
 .brand-mark span:nth-child(2) { height: 16px; background: #F9AB00; }
 .brand-mark span:nth-child(3) { height: 11px; opacity: 0.85; }
-
-.nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
 
 .nav-pill {
   padding: 7px 14px;
@@ -184,6 +184,52 @@ a:hover {
 
 .theme-toggle:hover {
   background: var(--surface-subtle);
+}
+
+@media (max-width: 680px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 10px 0 12px;
+    row-gap: 10px;
+    min-height: auto;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .theme-toggle {
+    order: 2;
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .theme-toggle span {
+    display: none;
+  }
+
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-pill {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
 }
 
 .banner-dark {
