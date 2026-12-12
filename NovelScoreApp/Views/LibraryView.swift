@@ -131,7 +131,7 @@ struct LibraryView: View {
                     .font(.title2.bold())
                     .foregroundStyle(NovelScorePalette.inkPrimary)
 
-                Text("Import any DRM-free .epub novel. NovelScore analyzes each chapter's mood on-device and plays matching background music from its 28-track built-in library — or Spotify.")
+                Text("Import any DRM-free .epub novel. NovelScore analyzes each chapter's mood on-device and plays matching background music from its \(BuiltInCatalog.entries.count)-track built-in library — or Spotify.")
                     .font(.subheadline)
                     .foregroundStyle(NovelScorePalette.inkSecondary)
                     .multilineTextAlignment(.center)
@@ -146,7 +146,7 @@ struct LibraryView: View {
                     foregroundColor: NovelScorePalette.onBlueContainer
                 )
                 MaterialTonalPill(
-                    title: "28 Built-In Tracks",
+                    title: "\(BuiltInCatalog.entries.count) Built-In Tracks",
                     dotColor: NovelScorePalette.brandAmber,
                     backgroundColor: NovelScorePalette.amberContainer,
                     foregroundColor: NovelScorePalette.onAmberContainer

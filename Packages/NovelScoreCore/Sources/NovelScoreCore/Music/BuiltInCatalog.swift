@@ -8,6 +8,7 @@ public enum BuiltInCatalog {
         public let resourceName: String
         public let durationMs: Int
         public let moods: [MoodCategory]
+        public let vibes: [MusicVibeMode]
         public let tags: [String]
         public let composer: String
         public let sourceName: String
@@ -16,7 +17,10 @@ public enum BuiltInCatalog {
         public let licenseURL: URL
 
         public var attributionNotice: String {
-            "\"\(title)\" \(composer) (\(sourceName)) — Licensed under Creative Commons: By Attribution 4.0 License (\(licenseURL.absoluteString))."
+            if licenseName.hasPrefix("CC0") {
+                return "\"\(title)\" by \(composer) (\(sourceName)) — Dedicated to the Public Domain under \(licenseName) (\(licenseURL.absoluteString))."
+            }
+            return "\"\(title)\" by \(composer) (\(sourceName)) — Licensed under Creative Commons: By Attribution 4.0 License (\(licenseURL.absoluteString))."
         }
 
         public init(
@@ -25,6 +29,7 @@ public enum BuiltInCatalog {
             resourceName: String,
             durationMs: Int,
             moods: [MoodCategory],
+            vibes: [MusicVibeMode] = [.dynamic],
             tags: [String],
             composer: String = "Kevin MacLeod",
             sourceName: String = "incompetech.com",
@@ -38,6 +43,7 @@ public enum BuiltInCatalog {
             self.resourceName = resourceName
             self.durationMs = durationMs
             self.moods = moods
+            self.vibes = vibes
             self.tags = tags
             self.composer = composer
             self.sourceName = sourceName
@@ -52,7 +58,7 @@ public enum BuiltInCatalog {
                 uri: uri,
                 title: title,
                 artist: composer,
-                album: "Incompetech (CC-BY 4.0)",
+                album: "\(sourceName) (\(licenseName))",
                 artworkURL: nil,
                 durationMs: durationMs,
                 providerID: "builtin",
@@ -68,15 +74,105 @@ public enum BuiltInCatalog {
         }
     }
 
+    private static let holiznaSourceURL = URL(string: "https://freemusicarchive.org/music/holiznacc0/")!
+    private static let cc0LicenseURL = URL(string: "https://creativecommons.org/publicdomain/zero/1.0/")!
+    private static let scottSourceURL = URL(string: "https://www.scottbuckley.com.au/library/")!
+    private static let ccByLicenseURL = URL(string: "https://creativecommons.org/licenses/by/4.0/")!
+
     public static let entries: [Entry] = [
-        // MARK: - Chill & Lo-Fi / Cozy / Jazz (8)
+        // MARK: - Chill & Lo-Fi (10): 6 HoliznaCC0 (CC0 1.0) + 4 Kevin MacLeod (CC-BY 4.0)
+        Entry(
+            id: "calm_currents",
+            title: "Calm Currents",
+            resourceName: "calm_currents",
+            durationMs: 147_648,
+            moods: [.cozy, .serene],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "chillhop", "study", "calm", "relax", "beats", "warm", "piano", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
+        Entry(
+            id: "fire_place",
+            title: "Fire Place",
+            resourceName: "fire_place",
+            durationMs: 170_280,
+            moods: [.cozy, .nostalgic],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "chillhop", "cozy", "warm", "fireplace", "study", "beats", "acoustic", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
+        Entry(
+            id: "snow_drift",
+            title: "Snow Drift",
+            resourceName: "snow_drift",
+            durationMs: 173_616,
+            moods: [.serene, .melancholic, .cozy],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "chillhop", "winter", "soft", "piano", "rainy", "dreamy", "beats", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
+        Entry(
+            id: "ocean_memory",
+            title: "Ocean Memory",
+            resourceName: "ocean_memory",
+            durationMs: 150_840,
+            moods: [.nostalgic, .melancholic, .romantic],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "chillwave", "nostalgic", "dreamy", "soft", "beats", "ambient", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
+        Entry(
+            id: "a_little_shade",
+            title: "A Little Shade",
+            resourceName: "a_little_shade",
+            durationMs: 178_560,
+            moods: [.mysterious, .cozy, .tense],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "dark", "moody", "rainy", "late", "night", "chillhop", "beats", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
+        Entry(
+            id: "before_everything",
+            title: "Before Everything",
+            resourceName: "before_everything",
+            durationMs: 171_192,
+            moods: [.nostalgic, .melancholic, .cozy],
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "nostalgic", "chillhop", "piano", "warm", "melancholic", "study", "instrumental"],
+            composer: "HoliznaCC0",
+            sourceName: "freemusicarchive.org",
+            sourceURL: holiznaSourceURL,
+            licenseName: "CC0 1.0",
+            licenseURL: cc0LicenseURL
+        ),
         Entry(
             id: "study_and_relax",
             title: "Study And Relax",
             resourceName: "study_and_relax",
             durationMs: 223_333,
             moods: [.cozy, .serene],
-            tags: ["lofi", "lo-fi", "chill", "study", "relax", "calm", "soft", "piano", "beats", "instrumental", "ambient"]
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["lofi", "lo-fi", "chill", "study", "relax", "calm", "soft", "piano", "beats", "instrumental"]
         ),
         Entry(
             id: "late_night_radio",
@@ -84,6 +180,7 @@ public enum BuiltInCatalog {
             resourceName: "late_night_radio",
             durationMs: 263_542,
             moods: [.cozy, .nostalgic, .melancholic],
+            vibes: [.chillLoFi, .dynamic],
             tags: ["lofi", "lo-fi", "chill", "night", "rain", "rainy", "jazz", "warm", "nostalgic", "soft", "instrumental"]
         ),
         Entry(
@@ -92,6 +189,7 @@ public enum BuiltInCatalog {
             resourceName: "i_knew_a_guy",
             durationMs: 166_880,
             moods: [.nostalgic, .melancholic],
+            vibes: [.chillLoFi, .dynamic],
             tags: ["jazz", "noir", "rain", "rainy", "lofi", "chill", "piano", "saxophone", "slow", "moody", "instrumental"]
         ),
         Entry(
@@ -100,48 +198,74 @@ public enum BuiltInCatalog {
             resourceName: "comfortable_mystery",
             durationMs: 236_374,
             moods: [.mysterious, .cozy],
-            tags: ["mystery", "investigation", "detective", "quiet", "ambient", "chill", "subtle", "noir", "instrumental"]
-        ),
-        Entry(
-            id: "chill_wave",
-            title: "Chill Wave",
-            resourceName: "chill_wave",
-            durationMs: 240_000,
-            moods: [.cozy, .serene],
-            tags: ["lofi", "lo-fi", "chill", "synth", "smooth", "study", "calm", "beats", "relax", "warm", "instrumental"]
-        ),
-        Entry(
-            id: "vibing_over_venus",
-            title: "Vibing Over Venus",
-            resourceName: "vibing_over_venus",
-            durationMs: 411_064,
-            moods: [.cozy, .whimsical, .nostalgic],
-            tags: ["lofi", "lo-fi", "chill", "jazz", "groove", "smooth", "study", "warm", "cafe", "cozy", "instrumental"]
-        ),
-        Entry(
-            id: "bossa_antigua",
-            title: "Bossa Antigua",
-            resourceName: "bossa_antigua",
-            durationMs: 283_286,
-            moods: [.cozy, .romantic, .nostalgic],
-            tags: ["bossa", "jazz", "acoustic", "warm", "chill", "lofi", "cafe", "gentle", "soft", "guitar", "instrumental"]
-        ),
-        Entry(
-            id: "night_on_the_docks_sax",
-            title: "Night on the Docks - Sax",
-            resourceName: "night_on_the_docks_sax",
-            durationMs: 174_000,
-            moods: [.nostalgic, .mysterious, .cozy],
-            tags: ["jazz", "noir", "saxophone", "night", "rain", "rainy", "chill", "lofi", "smoky", "moody", "instrumental"]
+            vibes: [.chillLoFi, .dynamic],
+            tags: ["mystery", "investigation", "detective", "quiet", "chill", "lofi", "subtle", "noir", "instrumental"]
         ),
 
-        // MARK: - Calm Ambient / Serene / Romantic / Melancholic (8)
+        // MARK: - Calm Ambient (9): 4 Scott Buckley (CC-BY 4.0) + 5 Kevin MacLeod (CC-BY 4.0)
+        Entry(
+            id: "aurora",
+            title: "Aurora",
+            resourceName: "aurora",
+            durationMs: 498_767,
+            moods: [.serene, .romantic],
+            vibes: [.calmAmbient, .dynamic],
+            tags: ["ambient", "calm", "serene", "peaceful", "soundscape", "pads", "warm", "strings", "minimalist", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "penumbra",
+            title: "Penumbra",
+            resourceName: "penumbra",
+            durationMs: 449_783,
+            moods: [.melancholic, .serene, .nostalgic],
+            vibes: [.calmAmbient, .dynamic],
+            tags: ["ambient", "calm", "melancholic", "strings", "soundscape", "soft", "reflective", "peaceful", "minimalist", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "meanwhile",
+            title: "Meanwhile",
+            resourceName: "meanwhile",
+            durationMs: 325_830,
+            moods: [.serene, .whimsical, .romantic],
+            vibes: [.calmAmbient, .dynamic],
+            tags: ["ambient", "piano", "calm", "dreamy", "ethereal", "peaceful", "soundscape", "felt", "soft", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "unraveling",
+            title: "Unraveling",
+            resourceName: "unraveling",
+            durationMs: 444_024,
+            moods: [.melancholic, .mysterious, .serene],
+            vibes: [.calmAmbient, .dynamic],
+            tags: ["ambient", "dark", "soundscape", "cello", "drone", "atmospheric", "quiet", "strings", "minimalist", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
         Entry(
             id: "clear_waters",
             title: "Clear Waters",
             resourceName: "clear_waters",
             durationMs: 128_038,
             moods: [.serene, .romantic],
+            vibes: [.calmAmbient, .dynamic],
             tags: ["ambient", "calm", "serene", "peaceful", "meditation", "water", "gentle", "nature", "soundscape", "instrumental"]
         ),
         Entry(
@@ -150,6 +274,7 @@ public enum BuiltInCatalog {
             resourceName: "luminous_rain",
             durationMs: 114_077,
             moods: [.serene, .melancholic],
+            vibes: [.calmAmbient, .dynamic],
             tags: ["rain", "rainy", "ambient", "calm", "gentle", "peaceful", "soft", "soundscape", "piano", "instrumental"]
         ),
         Entry(
@@ -158,6 +283,7 @@ public enum BuiltInCatalog {
             resourceName: "calmant",
             durationMs: 204_000,
             moods: [.serene, .melancholic, .nostalgic],
+            vibes: [.calmAmbient, .dynamic],
             tags: ["piano", "calm", "ambient", "serene", "minimal", "quiet", "reflective", "peaceful", "sleep", "instrumental"]
         ),
         Entry(
@@ -166,7 +292,8 @@ public enum BuiltInCatalog {
             resourceName: "evening_fall_piano",
             durationMs: 165_068,
             moods: [.romantic, .melancholic, .nostalgic],
-            tags: ["piano", "romantic", "evening", "tender", "soft", "gentle", "calm", "emotional", "reflective", "instrumental"]
+            vibes: [.calmAmbient, .dynamic],
+            tags: ["piano", "romantic", "ambient", "evening", "tender", "soft", "gentle", "calm", "reflective", "instrumental"]
         ),
         Entry(
             id: "evening_fall_harp",
@@ -174,41 +301,89 @@ public enum BuiltInCatalog {
             resourceName: "evening_fall_harp",
             durationMs: 145_215,
             moods: [.serene, .romantic, .whimsical],
+            vibes: [.calmAmbient, .dynamic],
             tags: ["harp", "calm", "serene", "romantic", "dreamy", "peaceful", "ethereal", "ambient", "gentle", "instrumental"]
         ),
-        Entry(
-            id: "windswept",
-            title: "Windswept",
-            resourceName: "windswept",
-            durationMs: 208_291,
-            moods: [.serene, .nostalgic, .romantic],
-            tags: ["ambient", "calm", "acoustic", "warm", "breeze", "nature", "reflective", "peaceful", "uplifting", "instrumental"]
-        ),
-        Entry(
-            id: "floating_cities",
-            title: "Floating Cities",
-            resourceName: "floating_cities",
-            durationMs: 184_000,
-            moods: [.serene, .mysterious],
-            tags: ["ambient", "atmospheric", "ethereal", "space", "calm", "floating", "soundscape", "meditative", "dreamy", "instrumental"]
-        ),
-        Entry(
-            id: "touching_moments_two",
-            title: "Touching Moments Two - Higher",
-            resourceName: "touching_moments_two",
-            durationMs: 174_182,
-            moods: [.romantic, .melancholic],
-            tags: ["romantic", "emotional", "piano", "strings", "tender", "heartfelt", "warm", "cinematic", "calm", "instrumental"]
-        ),
 
-        // MARK: - Mysterious / Whimsical / Fantasy / Melancholic (6)
+        // MARK: - Cinematic Score & Dramatic/Fantasy (11): 5 Scott Buckley (CC-BY 4.0) + 6 Kevin MacLeod (CC-BY 4.0)
+        Entry(
+            id: "signal_to_noise",
+            title: "Signal to Noise",
+            resourceName: "signal_to_noise",
+            durationMs: 353_525,
+            moods: [.mysterious, .tense, .melancholic],
+            vibes: [.cinematic, .dynamic],
+            tags: ["cinematic", "film", "score", "soundtrack", "cello", "piano", "mysterious", "orchestral", "thriller", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "the_long_dark",
+            title: "The Long Dark",
+            resourceName: "the_long_dark",
+            durationMs: 439_811,
+            moods: [.tense, .ominous, .epic],
+            vibes: [.cinematic, .dynamic],
+            tags: ["cinematic", "film", "score", "orchestral", "soundtrack", "tense", "dramatic", "strings", "suspense", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "shoulders_of_giants",
+            title: "Shoulders Of Giants",
+            resourceName: "shoulders_of_giants",
+            durationMs: 443_200,
+            moods: [.epic, .adventurous, .nostalgic],
+            vibes: [.cinematic, .dynamic],
+            tags: ["cinematic", "film", "score", "orchestral", "soundtrack", "epic", "noble", "sweeping", "strings", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "balefire",
+            title: "Balefire",
+            resourceName: "balefire",
+            durationMs: 339_971,
+            moods: [.ominous, .tense, .chaotic],
+            vibes: [.cinematic, .dynamic],
+            tags: ["cinematic", "film", "score", "orchestral", "soundtrack", "dark", "fantasy", "suspense", "battle", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
+        Entry(
+            id: "rise_above",
+            title: "Rise Above",
+            resourceName: "rise_above",
+            durationMs: 267_862,
+            moods: [.epic, .adventurous],
+            vibes: [.cinematic, .dynamic],
+            tags: ["cinematic", "film", "score", "orchestral", "soundtrack", "epic", "heroic", "triumphant", "adventure", "instrumental"],
+            composer: "Scott Buckley",
+            sourceName: "scottbuckley.com.au",
+            sourceURL: scottSourceURL,
+            licenseName: "CC-BY 4.0",
+            licenseURL: ccByLicenseURL
+        ),
         Entry(
             id: "midnight_tale",
             title: "Midnight Tale",
             resourceName: "midnight_tale",
             durationMs: 161_507,
             moods: [.whimsical, .mysterious],
-            tags: ["whimsical", "fantasy", "storybook", "magic", "curious", "playful", "night", "celesta", "instrumental"]
+            vibes: [.dynamic, .cinematic],
+            tags: ["whimsical", "fantasy", "storybook", "magic", "curious", "playful", "night", "celesta", "score", "instrumental"]
         ),
         Entry(
             id: "enchanted_journey",
@@ -216,6 +391,7 @@ public enum BuiltInCatalog {
             resourceName: "enchanted_journey",
             durationMs: 269_500,
             moods: [.whimsical, .adventurous, .serene],
+            vibes: [.dynamic, .cinematic, .calmAmbient],
             tags: ["fantasy", "magical", "adventure", "wonder", "ambient", "ethereal", "calm", "cinematic", "instrumental"]
         ),
         Entry(
@@ -224,6 +400,7 @@ public enum BuiltInCatalog {
             resourceName: "magic_forest",
             durationMs: 260_000,
             moods: [.whimsical, .serene, .mysterious],
+            vibes: [.dynamic, .calmAmbient],
             tags: ["fantasy", "forest", "magical", "whimsical", "ethereal", "wonder", "flute", "ambient", "nature", "instrumental"]
         ),
         Entry(
@@ -232,33 +409,8 @@ public enum BuiltInCatalog {
             resourceName: "myst_on_the_moor",
             durationMs: 228_966,
             moods: [.mysterious, .melancholic, .ominous],
+            vibes: [.dynamic, .cinematic, .calmAmbient],
             tags: ["mystery", "fog", "moor", "gothic", "atmospheric", "ambient", "haunting", "suspense", "eerie", "instrumental"]
-        ),
-        Entry(
-            id: "teller_of_the_tales",
-            title: "Teller of the Tales",
-            resourceName: "teller_of_the_tales",
-            durationMs: 212_308,
-            moods: [.whimsical, .adventurous, .cozy],
-            tags: ["storybook", "fantasy", "folk", "medieval", "acoustic", "tavern", "whimsical", "playful", "adventure", "instrumental"]
-        ),
-        Entry(
-            id: "past_sadness",
-            title: "Past Sadness",
-            resourceName: "past_sadness",
-            durationMs: 213_333,
-            moods: [.melancholic, .nostalgic],
-            tags: ["melancholic", "nostalgic", "reflective", "piano", "chill", "sad", "rain", "quiet", "emotional", "slow", "instrumental"]
-        ),
-
-        // MARK: - Cinematic / Epic / Tense / Ominous / Chaotic (6)
-        Entry(
-            id: "sovereign",
-            title: "Sovereign",
-            resourceName: "sovereign",
-            durationMs: 371_507,
-            moods: [.epic, .adventurous],
-            tags: ["cinematic", "orchestral", "score", "fantasy", "noble", "journey", "sweeping", "strings", "instrumental"]
         ),
         Entry(
             id: "darkest_child",
@@ -266,7 +418,8 @@ public enum BuiltInCatalog {
             resourceName: "darkest_child",
             durationMs: 238_605,
             moods: [.ominous, .melancholic, .mysterious],
-            tags: ["dark", "ominous", "gothic", "haunting", "eerie", "horror", "piano", "shadow", "instrumental"]
+            vibes: [.dynamic, .cinematic],
+            tags: ["dark", "ominous", "gothic", "haunting", "eerie", "horror", "piano", "shadow", "score", "instrumental"]
         ),
         Entry(
             id: "volatile_reaction",
@@ -274,31 +427,8 @@ public enum BuiltInCatalog {
             resourceName: "volatile_reaction",
             durationMs: 165_290,
             moods: [.chaotic, .tense, .epic],
-            tags: ["chaotic", "intense", "battle", "cinematic", "urgent", "action", "dramatic", "orchestral", "instrumental"]
-        ),
-        Entry(
-            id: "crusade",
-            title: "Crusade",
-            resourceName: "crusade",
-            durationMs: 198_667,
-            moods: [.epic, .adventurous, .tense],
-            tags: ["epic", "cinematic", "orchestral", "heroic", "battle", "journey", "score", "dramatic", "adventure", "strings", "instrumental"]
-        ),
-        Entry(
-            id: "nerves",
-            title: "Nerves",
-            resourceName: "nerves",
-            durationMs: 172_153,
-            moods: [.tense, .ominous, .mysterious],
-            tags: ["tense", "suspense", "thriller", "dark", "anxious", "pulse", "investigation", "cinematic", "eerie", "instrumental"]
-        ),
-        Entry(
-            id: "day_of_chaos",
-            title: "Day of Chaos",
-            resourceName: "day_of_chaos",
-            durationMs: 249_609,
-            moods: [.chaotic, .tense, .ominous],
-            tags: ["chaotic", "intense", "dark", "dramatic", "action", "urgent", "cinematic", "battle", "suspense", "instrumental"]
+            vibes: [.dynamic, .cinematic],
+            tags: ["chaotic", "intense", "battle", "cinematic", "urgent", "action", "dramatic", "orchestral", "score", "instrumental"]
         )
     ]
 
@@ -317,12 +447,18 @@ public enum BuiltInCatalog {
             return Array(entries.prefix(clampedLimit)).map { $0.toMusicTrack() }
         }
 
+        let tokenSet = Set(tokens)
+        let detectedVibe = detectVibe(from: tokenSet)
+
         let scored: [(offset: Int, entry: Entry, score: Int)] = entries.enumerated().map { index, entry in
             let titleLower = entry.title.lowercased()
             let moodValues = Set(entry.moods.map { $0.rawValue.lowercased() })
             let tagSet = Set(entry.tags.map { $0.lowercased() })
 
             var score = 0
+            if let detectedVibe, entry.vibes.contains(detectedVibe) {
+                score += 8
+            }
             for token in tokens {
                 if moodValues.contains(token) || tagSet.contains(token) {
                     score += 3
@@ -341,5 +477,18 @@ public enum BuiltInCatalog {
         }
 
         return Array(sorted.prefix(clampedLimit)).map { $0.entry.toMusicTrack() }
+    }
+
+    private static func detectVibe(from tokens: Set<String>) -> MusicVibeMode? {
+        if !tokens.isDisjoint(with: ["lofi", "lo", "chillhop", "chillwave"]) {
+            return .chillLoFi
+        }
+        if !tokens.isDisjoint(with: ["cinematic", "orchestral", "film", "score", "soundtrack"]) {
+            return .cinematic
+        }
+        if !tokens.isDisjoint(with: ["ambient", "soundscape", "drone", "minimalist"]) {
+            return .calmAmbient
+        }
+        return nil
     }
 }

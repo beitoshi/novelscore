@@ -28,30 +28,32 @@
 		AA0000010000000000000019 /* i_knew_a_guy.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000019 /* i_knew_a_guy.m4a */; };
 		AA0000010000000000000020 /* comfortable_mystery.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000020 /* comfortable_mystery.m4a */; };
 		AA0000010000000000000021 /* clear_waters.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000021 /* clear_waters.m4a */; };
-		AA0000010000000000000022 /* chill_wave.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000022 /* chill_wave.m4a */; };
-		AA0000010000000000000023 /* sovereign.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000023 /* sovereign.m4a */; };
-		AA0000010000000000000024 /* vibing_over_venus.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000024 /* vibing_over_venus.m4a */; };
+		AA0000010000000000000022 /* calm_currents.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000022 /* calm_currents.m4a */; };
+		AA0000010000000000000023 /* fire_place.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000023 /* fire_place.m4a */; };
+		AA0000010000000000000024 /* snow_drift.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000024 /* snow_drift.m4a */; };
 		AA0000010000000000000025 /* midnight_tale.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000025 /* midnight_tale.m4a */; };
 		AA0000010000000000000026 /* enchanted_journey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000026 /* enchanted_journey.m4a */; };
-		AA0000010000000000000027 /* bossa_antigua.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000027 /* bossa_antigua.m4a */; };
+		AA0000010000000000000027 /* ocean_memory.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000027 /* ocean_memory.m4a */; };
 		AA0000010000000000000028 /* darkest_child.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000028 /* darkest_child.m4a */; };
-		AA0000010000000000000029 /* night_on_the_docks_sax.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000029 /* night_on_the_docks_sax.m4a */; };
+		AA0000010000000000000029 /* a_little_shade.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000029 /* a_little_shade.m4a */; };
 		AA0000010000000000000030 /* volatile_reaction.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000030 /* volatile_reaction.m4a */; };
 		AA0000010000000000000031 /* luminous_rain.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000031 /* luminous_rain.m4a */; };
 		AA0000010000000000000032 /* calmant.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000032 /* calmant.m4a */; };
 		AA0000010000000000000033 /* evening_fall_piano.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000033 /* evening_fall_piano.m4a */; };
 		AA0000010000000000000034 /* evening_fall_harp.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000034 /* evening_fall_harp.m4a */; };
-		AA0000010000000000000035 /* windswept.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000035 /* windswept.m4a */; };
-		AA0000010000000000000036 /* floating_cities.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000036 /* floating_cities.m4a */; };
-		AA0000010000000000000037 /* touching_moments_two.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000037 /* touching_moments_two.m4a */; };
+		AA0000010000000000000035 /* before_everything.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000035 /* before_everything.m4a */; };
+		AA0000010000000000000036 /* aurora.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000036 /* aurora.m4a */; };
+		AA0000010000000000000037 /* penumbra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000037 /* penumbra.m4a */; };
 		AA0000010000000000000038 /* magic_forest.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000038 /* magic_forest.m4a */; };
 		AA0000010000000000000039 /* myst_on_the_moor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000039 /* myst_on_the_moor.m4a */; };
-		AA0000010000000000000040 /* teller_of_the_tales.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000040 /* teller_of_the_tales.m4a */; };
-		AA0000010000000000000041 /* past_sadness.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000041 /* past_sadness.m4a */; };
-		AA0000010000000000000042 /* crusade.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000042 /* crusade.m4a */; };
-		AA0000010000000000000043 /* nerves.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000043 /* nerves.m4a */; };
-		AA0000010000000000000044 /* day_of_chaos.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000044 /* day_of_chaos.m4a */; };
+		AA0000010000000000000040 /* meanwhile.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000040 /* meanwhile.m4a */; };
+		AA0000010000000000000041 /* unraveling.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000041 /* unraveling.m4a */; };
+		AA0000010000000000000042 /* signal_to_noise.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000042 /* signal_to_noise.m4a */; };
+		AA0000010000000000000043 /* the_long_dark.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000043 /* the_long_dark.m4a */; };
+		AA0000010000000000000044 /* shoulders_of_giants.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000044 /* shoulders_of_giants.m4a */; };
 		AA0000010000000000000045 /* NovelScoreTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000045 /* NovelScoreTheme.swift */; };
+		AA0000010000000000000046 /* balefire.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000046 /* balefire.m4a */; };
+		AA0000010000000000000047 /* rise_above.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000047 /* rise_above.m4a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -76,30 +78,32 @@
 		BB0000010000000000000019 /* i_knew_a_guy.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = i_knew_a_guy.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000020 /* comfortable_mystery.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = comfortable_mystery.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000021 /* clear_waters.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = clear_waters.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000022 /* chill_wave.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = chill_wave.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000023 /* sovereign.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = sovereign.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000024 /* vibing_over_venus.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = vibing_over_venus.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000022 /* calm_currents.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = calm_currents.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000023 /* fire_place.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = fire_place.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000024 /* snow_drift.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = snow_drift.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000025 /* midnight_tale.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = midnight_tale.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000026 /* enchanted_journey.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = enchanted_journey.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000027 /* bossa_antigua.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = bossa_antigua.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000027 /* ocean_memory.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = ocean_memory.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000028 /* darkest_child.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = darkest_child.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000029 /* night_on_the_docks_sax.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = night_on_the_docks_sax.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000029 /* a_little_shade.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = a_little_shade.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000030 /* volatile_reaction.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = volatile_reaction.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000031 /* luminous_rain.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = luminous_rain.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000032 /* calmant.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = calmant.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000033 /* evening_fall_piano.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = evening_fall_piano.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000034 /* evening_fall_harp.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = evening_fall_harp.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000035 /* windswept.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = windswept.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000036 /* floating_cities.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = floating_cities.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000037 /* touching_moments_two.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = touching_moments_two.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000035 /* before_everything.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = before_everything.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000036 /* aurora.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = aurora.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000037 /* penumbra.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = penumbra.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000038 /* magic_forest.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = magic_forest.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000039 /* myst_on_the_moor.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = myst_on_the_moor.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000040 /* teller_of_the_tales.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = teller_of_the_tales.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000041 /* past_sadness.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = past_sadness.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000042 /* crusade.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = crusade.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000043 /* nerves.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = nerves.m4a; sourceTree = "<group>"; };
-		BB0000010000000000000044 /* day_of_chaos.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = day_of_chaos.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000040 /* meanwhile.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = meanwhile.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000041 /* unraveling.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = unraveling.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000042 /* signal_to_noise.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = signal_to_noise.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000043 /* the_long_dark.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = the_long_dark.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000044 /* shoulders_of_giants.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = shoulders_of_giants.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000045 /* NovelScoreTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NovelScoreTheme.swift; sourceTree = "<group>"; };
+		BB0000010000000000000046 /* balefire.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = balefire.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000047 /* rise_above.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = rise_above.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000099 /* NovelScore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NovelScore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -236,29 +240,31 @@
 				BB0000010000000000000019 /* i_knew_a_guy.m4a */,
 				BB0000010000000000000020 /* comfortable_mystery.m4a */,
 				BB0000010000000000000021 /* clear_waters.m4a */,
-				BB0000010000000000000022 /* chill_wave.m4a */,
-				BB0000010000000000000023 /* sovereign.m4a */,
-				BB0000010000000000000024 /* vibing_over_venus.m4a */,
+				BB0000010000000000000022 /* calm_currents.m4a */,
+				BB0000010000000000000023 /* fire_place.m4a */,
+				BB0000010000000000000024 /* snow_drift.m4a */,
 				BB0000010000000000000025 /* midnight_tale.m4a */,
 				BB0000010000000000000026 /* enchanted_journey.m4a */,
-				BB0000010000000000000027 /* bossa_antigua.m4a */,
+				BB0000010000000000000027 /* ocean_memory.m4a */,
 				BB0000010000000000000028 /* darkest_child.m4a */,
-				BB0000010000000000000029 /* night_on_the_docks_sax.m4a */,
+				BB0000010000000000000029 /* a_little_shade.m4a */,
 				BB0000010000000000000030 /* volatile_reaction.m4a */,
 				BB0000010000000000000031 /* luminous_rain.m4a */,
 				BB0000010000000000000032 /* calmant.m4a */,
 				BB0000010000000000000033 /* evening_fall_piano.m4a */,
 				BB0000010000000000000034 /* evening_fall_harp.m4a */,
-				BB0000010000000000000035 /* windswept.m4a */,
-				BB0000010000000000000036 /* floating_cities.m4a */,
-				BB0000010000000000000037 /* touching_moments_two.m4a */,
+				BB0000010000000000000035 /* before_everything.m4a */,
+				BB0000010000000000000036 /* aurora.m4a */,
+				BB0000010000000000000037 /* penumbra.m4a */,
 				BB0000010000000000000038 /* magic_forest.m4a */,
 				BB0000010000000000000039 /* myst_on_the_moor.m4a */,
-				BB0000010000000000000040 /* teller_of_the_tales.m4a */,
-				BB0000010000000000000041 /* past_sadness.m4a */,
-				BB0000010000000000000042 /* crusade.m4a */,
-				BB0000010000000000000043 /* nerves.m4a */,
-				BB0000010000000000000044 /* day_of_chaos.m4a */,
+				BB0000010000000000000040 /* meanwhile.m4a */,
+				BB0000010000000000000041 /* unraveling.m4a */,
+				BB0000010000000000000042 /* signal_to_noise.m4a */,
+				BB0000010000000000000043 /* the_long_dark.m4a */,
+				BB0000010000000000000044 /* shoulders_of_giants.m4a */,
+				BB0000010000000000000046 /* balefire.m4a */,
+				BB0000010000000000000047 /* rise_above.m4a */,
 			);
 			path = Audio;
 			sourceTree = "<group>";
@@ -333,29 +339,31 @@
 				AA0000010000000000000019 /* i_knew_a_guy.m4a in Resources */,
 				AA0000010000000000000020 /* comfortable_mystery.m4a in Resources */,
 				AA0000010000000000000021 /* clear_waters.m4a in Resources */,
-				AA0000010000000000000022 /* chill_wave.m4a in Resources */,
-				AA0000010000000000000023 /* sovereign.m4a in Resources */,
-				AA0000010000000000000024 /* vibing_over_venus.m4a in Resources */,
+				AA0000010000000000000022 /* calm_currents.m4a in Resources */,
+				AA0000010000000000000023 /* fire_place.m4a in Resources */,
+				AA0000010000000000000024 /* snow_drift.m4a in Resources */,
 				AA0000010000000000000025 /* midnight_tale.m4a in Resources */,
 				AA0000010000000000000026 /* enchanted_journey.m4a in Resources */,
-				AA0000010000000000000027 /* bossa_antigua.m4a in Resources */,
+				AA0000010000000000000027 /* ocean_memory.m4a in Resources */,
 				AA0000010000000000000028 /* darkest_child.m4a in Resources */,
-				AA0000010000000000000029 /* night_on_the_docks_sax.m4a in Resources */,
+				AA0000010000000000000029 /* a_little_shade.m4a in Resources */,
 				AA0000010000000000000030 /* volatile_reaction.m4a in Resources */,
 				AA0000010000000000000031 /* luminous_rain.m4a in Resources */,
 				AA0000010000000000000032 /* calmant.m4a in Resources */,
 				AA0000010000000000000033 /* evening_fall_piano.m4a in Resources */,
 				AA0000010000000000000034 /* evening_fall_harp.m4a in Resources */,
-				AA0000010000000000000035 /* windswept.m4a in Resources */,
-				AA0000010000000000000036 /* floating_cities.m4a in Resources */,
-				AA0000010000000000000037 /* touching_moments_two.m4a in Resources */,
+				AA0000010000000000000035 /* before_everything.m4a in Resources */,
+				AA0000010000000000000036 /* aurora.m4a in Resources */,
+				AA0000010000000000000037 /* penumbra.m4a in Resources */,
 				AA0000010000000000000038 /* magic_forest.m4a in Resources */,
 				AA0000010000000000000039 /* myst_on_the_moor.m4a in Resources */,
-				AA0000010000000000000040 /* teller_of_the_tales.m4a in Resources */,
-				AA0000010000000000000041 /* past_sadness.m4a in Resources */,
-				AA0000010000000000000042 /* crusade.m4a in Resources */,
-				AA0000010000000000000043 /* nerves.m4a in Resources */,
-				AA0000010000000000000044 /* day_of_chaos.m4a in Resources */,
+				AA0000010000000000000040 /* meanwhile.m4a in Resources */,
+				AA0000010000000000000041 /* unraveling.m4a in Resources */,
+				AA0000010000000000000042 /* signal_to_noise.m4a in Resources */,
+				AA0000010000000000000043 /* the_long_dark.m4a in Resources */,
+				AA0000010000000000000044 /* shoulders_of_giants.m4a in Resources */,
+				AA0000010000000000000046 /* balefire.m4a in Resources */,
+				AA0000010000000000000047 /* rise_above.m4a in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

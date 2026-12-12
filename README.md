@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music from a built-in 28-track CC-BY 4.0 library (or optionally via Spotify).
+  An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music from a built-in 30-track royalty-free library (or optionally via Spotify).
 </p>
 
 ## Screenshots
@@ -42,10 +42,10 @@
 - **On-Device Mood Analysis**: Uses Apple Intelligence (`FoundationModels` on iOS 26+) with an always-available `NaturalLanguage` + literary pacing fallback.
 - **Configurable Reading Music Vibe**: Choose between **Dynamic**, **Chill & Lo-Fi**, **Calm Ambient**, and **Cinematic Score** in Settings or per book.
 - **Spotify Integration**: OAuth 2.0 PKCE authentication, automatic chapter soundtrack switching, foreground playback state sync, instrumental/ambient ranking, and full-book playlist export (`POST /v1/me/playlists` + `POST /v1/playlists/{id}/items`).
-- **Built-In Soundtrack Library (Zero Sign-In)**: Includes 28 curated, offline-capable CC-BY 4.0 ambient and instrumental tracks by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)) with smooth 1.5s crossfades, background playback, and Lock Screen controls — plus a 3-chapter sample EPUB so you can start reading immediately.
+- **Built-In Soundtrack Library (Zero Sign-In)**: Includes 30 curated, offline-capable tracks by **HoliznaCC0** (CC0 1.0 Lo-Fi), **Scott Buckley** (CC-BY 4.0 Ambient & Cinematic), and **Kevin MacLeod** (CC-BY 4.0) with smooth 1.5s crossfades, background playback, and Lock Screen controls — plus a 3-chapter sample EPUB so you can start reading immediately.
 
 ## Music Credits & Licensing
-NovelScore's built-in soundtrack tracks are composed by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)) and licensed under the [Creative Commons: By Attribution 4.0 License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSES/MUSIC_ATTRIBUTIONS.md](LICENSES/MUSIC_ATTRIBUTIONS.md) and **Settings -> Music Credits & Licenses** in the app for the full track-by-track attribution list.
+NovelScore's built-in soundtrack tracks are composed by **HoliznaCC0** ([freemusicarchive.org/music/holiznacc0](https://freemusicarchive.org/music/holiznacc0/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)), **Scott Buckley** ([scottbuckley.com.au](https://www.scottbuckley.com.au/library/), [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and **Kevin MacLeod** ([incompetech.com](https://incompetech.com/), [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)). See [LICENSES/MUSIC_ATTRIBUTIONS.md](LICENSES/MUSIC_ATTRIBUTIONS.md) and **Settings -> Music Credits & Licenses** in the app for the full track-by-track attribution list.
 
 ## Spotify Setup (Optional)
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) (requires Spotify Premium).

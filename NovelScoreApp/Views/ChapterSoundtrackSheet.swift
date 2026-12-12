@@ -92,7 +92,7 @@ struct ChapterSoundtrackSheet: View {
                             HStack(spacing: 10) {
                                 Link(destination: attribution.sourceURL) {
                                     MaterialTonalPill(
-                                        title: "incompetech.com",
+                                        title: attribution.sourceName,
                                         systemImage: "music.note.house",
                                         backgroundColor: NovelScorePalette.blueContainer,
                                         foregroundColor: NovelScorePalette.onBlueContainer
@@ -102,7 +102,7 @@ struct ChapterSoundtrackSheet: View {
 
                                 Link(destination: attribution.licenseURL) {
                                     MaterialTonalPill(
-                                        title: "CC-BY 4.0 License",
+                                        title: attribution.licenseName,
                                         systemImage: "doc.text",
                                         backgroundColor: NovelScorePalette.amberContainer,
                                         foregroundColor: NovelScorePalette.onAmberContainer

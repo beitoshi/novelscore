@@ -241,7 +241,7 @@ private final class BuiltInPlayerCoordinator: NSObject, AVAudioPlayerDelegate {
         var info: [String: Any] = [
             MPMediaItemPropertyTitle: entry.title,
             MPMediaItemPropertyArtist: entry.composer,
-            MPMediaItemPropertyAlbumTitle: "NovelScore Built-In (CC-BY 4.0)",
+            MPMediaItemPropertyAlbumTitle: "NovelScore Built-In (\(entry.licenseName))",
             MPMediaItemPropertyPlaybackDuration: activePlayer?.duration ?? Double(entry.durationMs) / 1000.0,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: activePlayer?.currentTime ?? 0,
             MPNowPlayingInfoPropertyPlaybackRate: (activePlayer?.isPlaying ?? false) ? 1.0 : 0.0
