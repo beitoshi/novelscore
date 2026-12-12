@@ -82,7 +82,7 @@ a:hover {
 .container {
   max-width: 1020px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
 }
 
 /* Header & Nav */
@@ -189,7 +189,8 @@ a:hover {
 @media (max-width: 680px) {
   .nav-inner {
     flex-wrap: wrap;
-    padding: 10px 0 12px;
+    padding-top: 10px;
+    padding-bottom: 12px;
     row-gap: 10px;
     min-height: auto;
   }
