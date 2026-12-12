@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #FAF8F3;
   --surface: #FFFFFF;
   --surface-subtle: #F1F3F4;
@@ -17,8 +18,13 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #131417;
     --surface: #1E2025;
     --surface-subtle: #282A30;
@@ -39,6 +45,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #131417;
   --surface: #1E2025;
   --surface-subtle: #282A30;
@@ -61,10 +68,14 @@
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--bg);
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -90,9 +101,8 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding-top: env(safe-area-inset-top);
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
