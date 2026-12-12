@@ -203,7 +203,7 @@ final class AppState {
     private let authSessionManager = SpotifyAuthSessionManager()
     let spotifyAuthManager: SpotifyAuthManager
     private let spotifyClient: SpotifyWebAPIClient
-    private let mockProvider = MockMusicProvider()
+    private let builtInProvider = BuiltInAudioProvider()
     private var chapterSwitchTask: Task<Void, Never>?
     private var foregroundSyncTask: Task<Void, Never>?
     private var didRecentlyWakeSpotify = false
@@ -251,7 +251,7 @@ final class AppState {
         if isSpotifyConnected && !useDemoMusicMode {
             return spotifyClient
         }
-        return mockProvider
+        return builtInProvider
     }
 
     var activeBook: StoredBook? {

@@ -1,5 +1,30 @@
 import Foundation
 
+public struct TrackAttribution: Codable, Sendable, Equatable, Hashable {
+    public let composer: String
+    public let sourceName: String
+    public let sourceURL: URL
+    public let licenseName: String
+    public let licenseURL: URL
+    public let noticeText: String
+
+    public init(
+        composer: String,
+        sourceName: String,
+        sourceURL: URL,
+        licenseName: String,
+        licenseURL: URL,
+        noticeText: String
+    ) {
+        self.composer = composer
+        self.sourceName = sourceName
+        self.sourceURL = sourceURL
+        self.licenseName = licenseName
+        self.licenseURL = licenseURL
+        self.noticeText = noticeText
+    }
+}
+
 public struct MusicTrack: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let uri: String
@@ -9,6 +34,7 @@ public struct MusicTrack: Codable, Sendable, Equatable, Identifiable {
     public let artworkURL: URL?
     public let durationMs: Int
     public let providerID: String
+    public let attribution: TrackAttribution?
 
     public init(
         id: String,
@@ -18,7 +44,8 @@ public struct MusicTrack: Codable, Sendable, Equatable, Identifiable {
         album: String,
         artworkURL: URL? = nil,
         durationMs: Int,
-        providerID: String
+        providerID: String,
+        attribution: TrackAttribution? = nil
     ) {
         self.id = id
         self.uri = uri
@@ -28,6 +55,7 @@ public struct MusicTrack: Codable, Sendable, Equatable, Identifiable {
         self.artworkURL = artworkURL
         self.durationMs = durationMs
         self.providerID = providerID
+        self.attribution = attribution
     }
 }
 
@@ -116,6 +144,8 @@ public enum MusicProviderError: Error, LocalizedError, Sendable, Equatable {
     case apiError(statusCode: Int, message: String)
     case invalidResponse
     case cancelled
+    case playbackFailed(String)
+    case unsupported(String)
 
     public var errorDescription: String? {
         switch self {
@@ -139,6 +169,8 @@ public enum MusicProviderError: Error, LocalizedError, Sendable, Equatable {
             "Received an unexpected response from the music provider."
         case .cancelled:
             "Operation was cancelled."
+        case .playbackFailed(let message), .unsupported(let message):
+            message
         }
     }
 }

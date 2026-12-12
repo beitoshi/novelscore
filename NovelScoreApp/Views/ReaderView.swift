@@ -566,10 +566,17 @@ private struct AmbientSoundtrackBar: View {
                             Text(track.title)
                                 .font(.subheadline.weight(.semibold))
                                 .lineLimit(1)
-                            Text(track.artist)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                            if let attribution = track.attribution {
+                                Text("\(attribution.composer) (\(attribution.sourceName)) • \(attribution.licenseName)")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            } else {
+                                Text(track.artist)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
                         } else {
                             Text(appState.isAnalyzingChapter ? "Analyzing chapter mood..." : "Tap to choose soundtrack")
                                 .font(.subheadline)

@@ -49,10 +49,17 @@ struct ChapterSoundtrackSheet: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(track.title)
                                             .font(.subheadline.weight(.medium))
-                                        Text("\(track.artist) • \(track.album)")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                            .lineLimit(1)
+                                        if let attribution = track.attribution {
+                                            Text("\(track.artist) • \(attribution.sourceName) • \(attribution.licenseName)")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                                .lineLimit(1)
+                                        } else {
+                                            Text("\(track.artist) • \(track.album)")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                                .lineLimit(1)
+                                        }
                                     }
                                     Spacer()
                                     if index == soundtrack.selectedTrackIndex {
@@ -62,6 +69,26 @@ struct ChapterSoundtrackSheet: View {
                                 }
                             }
                             .tint(.primary)
+                        }
+                    }
+
+                    if let attribution = soundtrack.selectedTrack?.attribution {
+                        Section("Track Credit & License") {
+                            Text(attribution.noticeText)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+
+                            HStack(spacing: 16) {
+                                Link("incompetech.com", destination: attribution.sourceURL)
+                                    .buttonStyle(.borderless)
+                                Link("CC-BY 4.0 License", destination: attribution.licenseURL)
+                                    .buttonStyle(.borderless)
+                            }
+                            .font(.subheadline.weight(.medium))
+
+                            NavigationLink("All Music Credits & Licenses") {
+                                MusicCreditsView()
+                            }
                         }
                     }
                 } else {

@@ -33,7 +33,7 @@ struct SettingsView: View {
                         .disabled(appState.spotifyClientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
 
-                    Toggle("Demo Audio Mode (Offline Preview)", isOn: $state.useDemoMusicMode)
+                    Toggle("Use Built-In Library (No Sign-In)", isOn: $state.useDemoMusicMode)
                 }
 
                 Section {
@@ -84,11 +84,13 @@ struct SettingsView: View {
                 }
 
                 Section("Music Providers") {
+                    LabeledContent("Built-In Library", value: "Ready (\(BuiltInCatalog.entries.count) CC-BY 4.0 Tracks)")
                     LabeledContent("Spotify", value: appState.isSpotifyConnected ? "Ready" : "Not Connected")
                     LabeledContent("Apple Music (MusicKit)", value: "Planned")
                         .foregroundStyle(.secondary)
-                    LabeledContent("Local Ambient Audio", value: "Planned")
-                        .foregroundStyle(.secondary)
+                    NavigationLink("Music Credits & Licenses") {
+                        MusicCreditsView()
+                    }
                 }
 
                 Section("Spotify Setup Notes") {

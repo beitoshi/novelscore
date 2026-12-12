@@ -50,9 +50,9 @@ struct LibraryView: View {
                 } label: {
                     HStack(spacing: 6) {
                         Circle()
-                            .fill(appState.isSpotifyConnected && !appState.useDemoMusicMode ? Color.green : Color.orange)
+                            .fill(appState.isSpotifyConnected && !appState.useDemoMusicMode ? Color.green : Color.blue)
                             .frame(width: 8, height: 8)
-                        Text(appState.isSpotifyConnected && !appState.useDemoMusicMode ? "Spotify" : "Demo Audio")
+                        Text(appState.isSpotifyConnected && !appState.useDemoMusicMode ? "Spotify" : "Built-In")
                             .font(.caption.weight(.medium))
                     }
                     .padding(.horizontal, 10)

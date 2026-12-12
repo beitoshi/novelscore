@@ -1,11 +1,9 @@
 <p align="center">
-  <img src="NovelScoreApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="96" height="96" alt="NovelScore App Icon" />
+  <img src="docs/banner.png" width="100%" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
 </p>
 
-<h1 align="center">NovelScore</h1>
-
 <p align="center">
-  An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music via Spotify (or exports a full-book Spotify playlist).
+  An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music from a built-in 28-track CC-BY 4.0 library (or optionally via Spotify).
 </p>
 
 ## Screenshots
@@ -44,9 +42,12 @@
 - **On-Device Mood Analysis**: Uses Apple Intelligence (`FoundationModels` on iOS 26+) with an always-available `NaturalLanguage` + literary pacing fallback.
 - **Configurable Reading Music Vibe**: Choose between **Dynamic**, **Chill & Lo-Fi**, **Calm Ambient**, and **Cinematic Score** in Settings or per book.
 - **Spotify Integration**: OAuth 2.0 PKCE authentication, automatic chapter soundtrack switching, foreground playback state sync, instrumental/ambient ranking, and full-book playlist export (`POST /v1/me/playlists` + `POST /v1/playlists/{id}/items`).
-- **Demo Mode**: Includes a built-in 3-chapter sample EPUB and offline demo soundtrack so you can test the full flow immediately.
+- **Built-In Soundtrack Library (Zero Sign-In)**: Includes 28 curated, offline-capable CC-BY 4.0 ambient and instrumental tracks by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)) with smooth 1.5s crossfades, background playback, and Lock Screen controls — plus a 3-chapter sample EPUB so you can start reading immediately.
 
-## Spotify Setup
+## Music Credits & Licensing
+NovelScore's built-in soundtrack tracks are composed by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)) and licensed under the [Creative Commons: By Attribution 4.0 License (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSES/MUSIC_ATTRIBUTIONS.md](LICENSES/MUSIC_ATTRIBUTIONS.md) and **Settings -> Music Credits & Licenses** in the app for the full track-by-track attribution list.
+
+## Spotify Setup (Optional)
 1. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) (requires Spotify Premium).
 2. Add Redirect URI: `novelscore://spotify-callback`.
 3. Copy your **Client ID** into **NovelScore -> Settings -> Spotify Client ID** and tap **Connect Spotify**.
