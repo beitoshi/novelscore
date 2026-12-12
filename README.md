@@ -10,6 +10,12 @@
   An iOS EPUB reader that analyzes each chapter's mood on-device and automatically plays matching background music from a built-in 30-track royalty-free library (or optionally via Spotify).
 </p>
 
+<p align="center">
+  <a href="https://beitoshi.github.io/novelscore/">Website</a> ·
+  <a href="https://beitoshi.github.io/novelscore/privacy.html">Privacy Policy</a> ·
+  <a href="https://beitoshi.github.io/novelscore/support.html">Support</a>
+</p>
+
 ## Screenshots
 
 <table>
