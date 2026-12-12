@@ -17,16 +17,16 @@
   </tr>
   <tr>
     <td width="25%" align="center" valign="top">
-      <img src="docs/screenshots/library.png" width="100%" alt="Library" />
+      <img src="docs/screenshots/v2/library.png" width="100%" alt="Library" />
     </td>
     <td width="25%" align="center" valign="top">
-      <img src="docs/screenshots/reader-paper.png" width="100%" alt="Reader (Paper)" />
+      <img src="docs/screenshots/v2/reader-paper.png" width="100%" alt="Reader (Paper)" />
     </td>
     <td width="25%" align="center" valign="top">
-      <img src="docs/screenshots/reader-midnight.png" width="100%" alt="Reader (OLED Midnight)" />
+      <img src="docs/screenshots/v2/reader-midnight.png" width="100%" alt="Reader (OLED Midnight)" />
     </td>
     <td width="25%" align="center" valign="top">
-      <img src="docs/screenshots/settings.png" width="100%" alt="Settings & Reading Vibe" />
+      <img src="docs/screenshots/v2/settings.png" width="100%" alt="Settings & Reading Vibe" />
     </td>
   </tr>
   <tr>
