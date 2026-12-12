@@ -51,6 +51,7 @@
 		AA0000010000000000000042 /* crusade.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000042 /* crusade.m4a */; };
 		AA0000010000000000000043 /* nerves.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000043 /* nerves.m4a */; };
 		AA0000010000000000000044 /* day_of_chaos.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000044 /* day_of_chaos.m4a */; };
+		AA0000010000000000000045 /* NovelScoreTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000045 /* NovelScoreTheme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -98,6 +99,7 @@
 		BB0000010000000000000042 /* crusade.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = crusade.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000043 /* nerves.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = nerves.m4a; sourceTree = "<group>"; };
 		BB0000010000000000000044 /* day_of_chaos.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = day_of_chaos.m4a; sourceTree = "<group>"; };
+		BB0000010000000000000045 /* NovelScoreTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NovelScoreTheme.swift; sourceTree = "<group>"; };
 		BB0000010000000000000099 /* NovelScore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NovelScore.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -131,6 +133,7 @@
 				EE0000010000000000000007 /* Views */,
 				EE0000010000000000000010 /* Reader */,
 				EE0000010000000000000011 /* Audio */,
+				EE0000010000000000000013 /* Theme */,
 				EE0000010000000000000008 /* Resources */,
 			);
 			path = NovelScoreApp;
@@ -215,6 +218,14 @@
 				BB0000010000000000000015 /* BuiltInAudioProvider.swift */,
 			);
 			path = Audio;
+			sourceTree = "<group>";
+		};
+		EE0000010000000000000013 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000045 /* NovelScoreTheme.swift */,
+			);
+			path = Theme;
 			sourceTree = "<group>";
 		};
 		EE0000010000000000000012 /* Audio */ = {
@@ -369,6 +380,7 @@
 				AA0000010000000000000014 /* BookPageFadeView.swift in Sources */,
 				AA0000010000000000000015 /* BuiltInAudioProvider.swift in Sources */,
 				AA0000010000000000000016 /* MusicCreditsView.swift in Sources */,
+				AA0000010000000000000045 /* NovelScoreTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

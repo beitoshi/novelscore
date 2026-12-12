@@ -50,10 +50,13 @@ struct BookPlaylistSheet: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .buttonBorderShape(.capsule)
                         .disabled(appState.isExportingPlaylist)
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(NovelScorePalette.surfaceBackground)
             .navigationTitle("Book Playlist")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

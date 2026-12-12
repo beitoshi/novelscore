@@ -5,26 +5,44 @@ struct MusicCreditsView: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Built-In Reading Soundtrack")
-                        .font(.headline)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 12) {
+                        BookmarkWaveformMark(size: 44)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Built-In Reading Soundtrack")
+                                .font(.headline)
+                                .foregroundStyle(NovelScorePalette.inkPrimary)
+                            Text("Kevin MacLeod • CC-BY 4.0")
+                                .font(.caption)
+                                .foregroundStyle(NovelScorePalette.inkSecondary)
+                        }
+                    }
+
                     Text("NovelScore includes a curated \(BuiltInCatalog.entries.count)-track ambient & instrumental library by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (CC-BY 4.0).")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(NovelScorePalette.inkSecondary)
 
-                    HStack(spacing: 16) {
+                    HStack(spacing: 10) {
                         Link(destination: URL(string: "https://incompetech.com/")!) {
-                            Label("incompetech.com", systemImage: "music.note.house")
-                                .font(.subheadline.weight(.medium))
+                            MaterialTonalPill(
+                                title: "incompetech.com",
+                                systemImage: "music.note.house",
+                                backgroundColor: NovelScorePalette.blueContainer,
+                                foregroundColor: NovelScorePalette.onBlueContainer
+                            )
                         }
                         .buttonStyle(.borderless)
                         Link(destination: URL(string: "https://creativecommons.org/licenses/by/4.0/")!) {
-                            Label("CC-BY 4.0 License", systemImage: "doc.text")
-                                .font(.subheadline.weight(.medium))
+                            MaterialTonalPill(
+                                title: "CC-BY 4.0 License",
+                                systemImage: "doc.text",
+                                backgroundColor: NovelScorePalette.amberContainer,
+                                foregroundColor: NovelScorePalette.onAmberContainer
+                            )
                         }
                         .buttonStyle(.borderless)
                     }
-                    .padding(.top, 4)
+                    .padding(.top, 2)
                 }
                 .padding(.vertical, 4)
             } header: {
@@ -69,6 +87,8 @@ struct MusicCreditsView: View {
                 Text("Track Attributions (\(BuiltInCatalog.entries.count))")
             }
         }
+        .scrollContentBackground(.hidden)
+        .background(NovelScorePalette.surfaceBackground)
         .navigationTitle("Music Credits & Licenses")
         .navigationBarTitleDisplayMode(.inline)
     }

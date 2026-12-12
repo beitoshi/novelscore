@@ -12,12 +12,18 @@ struct ChapterSoundtrackSheet: View {
                 if let soundtrack = appState.activeChapterSoundtrack {
                     Section("Detected Chapter Mood") {
                         HStack {
-                            Label(soundtrack.mood.primaryMood.displayName, systemImage: soundtrack.mood.primaryMood.sfSymbol)
-                                .font(.headline)
+                            MaterialTonalPill(
+                                title: soundtrack.mood.primaryMood.displayName,
+                                systemImage: soundtrack.mood.primaryMood.sfSymbol,
+                                backgroundColor: NovelScorePalette.blueContainer,
+                                foregroundColor: NovelScorePalette.onBlueContainer
+                            )
                             Spacer()
-                            Text(soundtrack.mood.source.displayName)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            MaterialTonalPill(
+                                title: soundtrack.mood.source.displayName,
+                                backgroundColor: NovelScorePalette.amberContainer,
+                                foregroundColor: NovelScorePalette.onAmberContainer
+                            )
                         }
 
                         if let cue = soundtrack.mood.settingCue {
@@ -28,16 +34,20 @@ struct ChapterSoundtrackSheet: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Energy: \(Int(soundtrack.mood.energy * 100))%")
                                 .font(.caption)
+                                .foregroundStyle(NovelScorePalette.inkSecondary)
                             ProgressView(value: soundtrack.mood.energy)
+                                .tint(NovelScorePalette.brandBlue)
                             Text("Tension: \(Int(soundtrack.mood.tension * 100))%")
                                 .font(.caption)
+                                .foregroundStyle(NovelScorePalette.inkSecondary)
                             ProgressView(value: soundtrack.mood.tension)
+                                .tint(NovelScorePalette.brandAmber)
                         }
                         .padding(.vertical, 4)
 
                         Text(soundtrack.mood.rationale)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(NovelScorePalette.inkSecondary)
                     }
 
                     Section("Candidate Tracks") {
@@ -64,11 +74,12 @@ struct ChapterSoundtrackSheet: View {
                                     Spacer()
                                     if index == soundtrack.selectedTrackIndex {
                                         Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(.tint)
+                                            .foregroundStyle(NovelScorePalette.brandBlue)
                                     }
                                 }
                             }
                             .tint(.primary)
+                            .listRowBackground(index == soundtrack.selectedTrackIndex ? NovelScorePalette.blueContainer.opacity(0.55) : nil)
                         }
                     }
 
@@ -76,15 +87,29 @@ struct ChapterSoundtrackSheet: View {
                         Section("Track Credit & License") {
                             Text(attribution.noticeText)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(NovelScorePalette.inkSecondary)
 
-                            HStack(spacing: 16) {
-                                Link("incompetech.com", destination: attribution.sourceURL)
-                                    .buttonStyle(.borderless)
-                                Link("CC-BY 4.0 License", destination: attribution.licenseURL)
-                                    .buttonStyle(.borderless)
+                            HStack(spacing: 10) {
+                                Link(destination: attribution.sourceURL) {
+                                    MaterialTonalPill(
+                                        title: "incompetech.com",
+                                        systemImage: "music.note.house",
+                                        backgroundColor: NovelScorePalette.blueContainer,
+                                        foregroundColor: NovelScorePalette.onBlueContainer
+                                    )
+                                }
+                                .buttonStyle(.borderless)
+
+                                Link(destination: attribution.licenseURL) {
+                                    MaterialTonalPill(
+                                        title: "CC-BY 4.0 License",
+                                        systemImage: "doc.text",
+                                        backgroundColor: NovelScorePalette.amberContainer,
+                                        foregroundColor: NovelScorePalette.onAmberContainer
+                                    )
+                                }
+                                .buttonStyle(.borderless)
                             }
-                            .font(.subheadline.weight(.medium))
 
                             NavigationLink("All Music Credits & Licenses") {
                                 MusicCreditsView()
@@ -158,6 +183,8 @@ struct ChapterSoundtrackSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(NovelScorePalette.surfaceBackground)
             .navigationTitle("Chapter Soundtrack")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

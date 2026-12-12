@@ -42,9 +42,14 @@ struct SettingsView: View {
                             appState.setDefaultVibeMode(mode)
                         } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: mode.sfSymbol)
-                                    .foregroundStyle(appState.defaultVibeMode == mode ? Color.accentColor : .secondary)
-                                    .frame(width: 22)
+                                ZStack {
+                                    Circle()
+                                        .fill(appState.defaultVibeMode == mode ? NovelScorePalette.blueContainer : NovelScorePalette.surfaceSubtle)
+                                        .frame(width: 32, height: 32)
+                                    Image(systemName: mode.sfSymbol)
+                                        .font(.subheadline.weight(.medium))
+                                        .foregroundStyle(appState.defaultVibeMode == mode ? NovelScorePalette.brandBlue : NovelScorePalette.inkSecondary)
+                                }
 
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(mode.displayName)
@@ -84,8 +89,26 @@ struct SettingsView: View {
                 }
 
                 Section("Music Providers") {
-                    LabeledContent("Built-In Library", value: "Ready (\(BuiltInCatalog.entries.count) CC-BY 4.0 Tracks)")
-                    LabeledContent("Spotify", value: appState.isSpotifyConnected ? "Ready" : "Not Connected")
+                    HStack {
+                        Text("Built-In Library")
+                        Spacer()
+                        MaterialTonalPill(
+                            title: "Ready • \(BuiltInCatalog.entries.count) Tracks",
+                            dotColor: NovelScorePalette.brandBlue,
+                            backgroundColor: NovelScorePalette.blueContainer,
+                            foregroundColor: NovelScorePalette.onBlueContainer
+                        )
+                    }
+                    HStack {
+                        Text("Spotify")
+                        Spacer()
+                        MaterialTonalPill(
+                            title: appState.isSpotifyConnected ? "Connected" : "Not Connected",
+                            dotColor: appState.isSpotifyConnected ? NovelScorePalette.brandGreen : NovelScorePalette.inkSecondary,
+                            backgroundColor: appState.isSpotifyConnected ? NovelScorePalette.greenContainer : NovelScorePalette.surfaceSubtle,
+                            foregroundColor: appState.isSpotifyConnected ? NovelScorePalette.onGreenContainer : NovelScorePalette.inkSecondary
+                        )
+                    }
                     LabeledContent("Apple Music (MusicKit)", value: "Planned")
                         .foregroundStyle(.secondary)
                     NavigationLink("Music Credits & Licenses") {
@@ -99,6 +122,8 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(NovelScorePalette.surfaceBackground)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

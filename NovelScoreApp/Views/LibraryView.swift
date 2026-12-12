@@ -42,22 +42,20 @@ struct LibraryView: View {
                 .padding(.bottom, 32)
             }
         }
+        .background(NovelScorePalette.surfaceBackground.ignoresSafeArea())
         .navigationTitle("NovelScore")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     isSettingsPresented = true
                 } label: {
-                    HStack(spacing: 6) {
-                        Circle()
-                            .fill(appState.isSpotifyConnected && !appState.useDemoMusicMode ? Color.green : Color.blue)
-                            .frame(width: 8, height: 8)
-                        Text(appState.isSpotifyConnected && !appState.useDemoMusicMode ? "Spotify" : "Built-In")
-                            .font(.caption.weight(.medium))
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    let isSpotify = appState.isSpotifyConnected && !appState.useDemoMusicMode
+                    MaterialTonalPill(
+                        title: isSpotify ? "Spotify" : "Built-In",
+                        dotColor: isSpotify ? NovelScorePalette.brandGreen : NovelScorePalette.brandBlue,
+                        backgroundColor: isSpotify ? NovelScorePalette.greenContainer : NovelScorePalette.blueContainer,
+                        foregroundColor: isSpotify ? NovelScorePalette.onGreenContainer : NovelScorePalette.onBlueContainer
+                    )
                 }
             }
 
@@ -94,54 +92,98 @@ struct LibraryView: View {
 
     private var loadingState: some View {
         VStack(spacing: 14) {
+            BookmarkWaveformMark(size: 48)
             ProgressView()
-                .controlSize(.large)
+                .controlSize(.regular)
             Text("Loading your library…")
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NovelScorePalette.inkSecondary)
         }
-        .padding(.horizontal, 28)
-        .padding(.vertical, 24)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.horizontal, 32)
+        .padding(.vertical, 28)
+        .background(NovelScorePalette.surfaceCard, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .stroke(NovelScorePalette.surfaceBorder, lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.06), radius: 14, y: 6)
         .frame(maxWidth: .infinity)
-        .padding(.top, 140)
+        .padding(.top, 120)
     }
 
     private var emptyState: some View {
         VStack(spacing: 20) {
-            Image(systemName: "books.vertical.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(.tint)
+            ZStack {
+                RoundedRectangle(cornerRadius: 26, style: .continuous)
+                    .fill(NovelScorePalette.surfaceCard)
+                    .frame(width: 112, height: 112)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 26, style: .continuous)
+                            .stroke(NovelScorePalette.surfaceBorder, lineWidth: 1)
+                    )
+                    .shadow(color: .black.opacity(0.08), radius: 16, y: 6)
 
-            Text("Your Literary Soundtrack")
-                .font(.title2.bold())
+                BookmarkWaveformMark(size: 74)
+            }
 
-            Text("Import any DRM-free .epub novel. NovelScore analyzes each chapter's mood on-device and plays matching background music via Spotify.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 28)
+            VStack(spacing: 8) {
+                Text("Your Literary Soundtrack")
+                    .font(.title2.bold())
+                    .foregroundStyle(NovelScorePalette.inkPrimary)
+
+                Text("Import any DRM-free .epub novel. NovelScore analyzes each chapter's mood on-device and plays matching background music from its 28-track built-in library — or Spotify.")
+                    .font(.subheadline)
+                    .foregroundStyle(NovelScorePalette.inkSecondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 28)
+            }
+
+            HStack(spacing: 8) {
+                MaterialTonalPill(
+                    title: "On-Device AI",
+                    dotColor: NovelScorePalette.brandBlue,
+                    backgroundColor: NovelScorePalette.blueContainer,
+                    foregroundColor: NovelScorePalette.onBlueContainer
+                )
+                MaterialTonalPill(
+                    title: "28 Built-In Tracks",
+                    dotColor: NovelScorePalette.brandAmber,
+                    backgroundColor: NovelScorePalette.amberContainer,
+                    foregroundColor: NovelScorePalette.onAmberContainer
+                )
+                MaterialTonalPill(
+                    title: "Zero Setup",
+                    dotColor: NovelScorePalette.brandGreen,
+                    backgroundColor: NovelScorePalette.greenContainer,
+                    foregroundColor: NovelScorePalette.onGreenContainer
+                )
+            }
 
             HStack(spacing: 12) {
                 Button {
                     isImporterPresented = true
                 } label: {
                     Label("Import .epub", systemImage: "doc.badge.plus")
-                        .frame(minWidth: 130)
+                        .frame(minWidth: 132)
                 }
                 .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
 
                 Button {
                     Task { await appState.loadSampleBook() }
                 } label: {
-                    Label("Try Sample Book", systemImage: "sparkles")
-                        .frame(minWidth: 130)
+                    Label("Sample Book", systemImage: "sparkles")
+                        .frame(minWidth: 132)
                 }
                 .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
             }
+            .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 80)
+        .padding(.top, 64)
     }
 }
 
@@ -156,38 +198,52 @@ private struct BookCard: View {
                         .resizable()
                         .scaledToFill()
                 } else {
-                    LinearGradient(
-                        colors: [Color.accentColor.opacity(0.85), Color.indigo.opacity(0.75)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                    .overlay(
-                        VStack(spacing: 8) {
-                            Image(systemName: "book.closed.fill")
-                                .font(.title)
-                                .foregroundStyle(.white.opacity(0.85))
+                    ZStack(alignment: .leading) {
+                        NovelScorePalette.brandBlue
+                        NovelScorePalette.brandDeepBlue
+                            .frame(width: 18)
+                        VStack(spacing: 10) {
+                            MaterialWaveformBars(isAnimating: false)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(Color.white.opacity(0.92), in: Capsule())
+
                             Text(book.metadata.title)
                                 .font(.caption.bold())
                                 .foregroundStyle(.white)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(3)
-                                .padding(.horizontal, 10)
+                                .padding(.horizontal, 14)
                         }
-                    )
+                        .frame(maxWidth: .infinity)
+                        .padding(.leading, 10)
+                    }
                 }
             }
             .frame(height: 220)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .shadow(color: .black.opacity(0.14), radius: 8, y: 4)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(NovelScorePalette.surfaceBorder, lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
 
             Text(book.metadata.title)
                 .font(.subheadline.weight(.semibold))
+                .foregroundStyle(NovelScorePalette.inkPrimary)
                 .lineLimit(2)
 
             Text(book.metadata.author)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(NovelScorePalette.inkSecondary)
                 .lineLimit(1)
+
+            MaterialTonalPill(
+                title: book.musicPreference.vibeMode.displayName,
+                systemImage: book.musicPreference.vibeMode.sfSymbol,
+                backgroundColor: NovelScorePalette.blueContainer,
+                foregroundColor: NovelScorePalette.onBlueContainer
+            )
         }
     }
 }

@@ -22,7 +22,7 @@ public enum ReaderTheme: String, CaseIterable, Identifiable, Sendable {
 
     public var backgroundColor: Color {
         switch self {
-        case .paper: Color(red: 0.98, green: 0.97, blue: 0.94)
+        case .paper: Color(red: 0.980, green: 0.973, blue: 0.953)
         case .sepia: Color(red: 0.95, green: 0.91, blue: 0.83)
         case .charcoal: Color(red: 0.14, green: 0.14, blue: 0.16)
         case .midnight: .black
@@ -38,7 +38,7 @@ public enum ReaderTheme: String, CaseIterable, Identifiable, Sendable {
 
     public var textColor: Color {
         switch self {
-        case .paper: Color(red: 0.14, green: 0.14, blue: 0.16)
+        case .paper: Color(red: 0.125, green: 0.129, blue: 0.141)
         case .sepia: Color(red: 0.24, green: 0.18, blue: 0.13)
         case .charcoal: Color(red: 0.90, green: 0.89, blue: 0.86)
         case .midnight: Color(red: 0.84, green: 0.85, blue: 0.88)
@@ -51,7 +51,7 @@ public enum ReaderTheme: String, CaseIterable, Identifiable, Sendable {
 
     public var uiBackgroundColor: UIColor {
         switch self {
-        case .paper: UIColor(red: 0.98, green: 0.97, blue: 0.94, alpha: 1.0)
+        case .paper: UIColor(red: 0.980, green: 0.973, blue: 0.953, alpha: 1.0)
         case .sepia: UIColor(red: 0.95, green: 0.91, blue: 0.83, alpha: 1.0)
         case .charcoal: UIColor(red: 0.14, green: 0.14, blue: 0.16, alpha: 1.0)
         case .midnight: .black

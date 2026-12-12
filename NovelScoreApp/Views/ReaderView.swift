@@ -420,16 +420,16 @@ private struct ReaderFooterBar: View {
             Spacer(minLength: 8)
 
             if let wakeURI = appState.wakeSpotifyURI {
-                Button {
-                    appState.wakeSpotify(uri: wakeURI)
-                } label: {
-                    Label("Wake Spotify", systemImage: "arrow.up.forward.app.fill")
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Color.green, in: Capsule())
-                        .foregroundStyle(.white)
-                }
+                    Button {
+                        appState.wakeSpotify(uri: wakeURI)
+                    } label: {
+                        Label("Wake Spotify", systemImage: "arrow.up.forward.app.fill")
+                            .font(.caption2.weight(.semibold))
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(NovelScorePalette.brandGreen, in: Capsule())
+                            .foregroundStyle(.white)
+                    }
             } else {
                 HStack(spacing: 2) {
                     Button(action: onOpenSoundtrack) {
@@ -440,9 +440,11 @@ private struct ReaderFooterBar: View {
                             } else if let mood = appState.activeChapterSoundtrack?.mood.primaryMood {
                                 Image(systemName: mood.sfSymbol)
                                     .font(.caption2)
+                                    .foregroundStyle(appState.playbackState.isPlaying ? NovelScorePalette.brandAmber : NovelScorePalette.brandBlue)
                             } else {
                                 Image(systemName: "waveform")
                                     .font(.caption2)
+                                    .foregroundStyle(appState.playbackState.isPlaying ? NovelScorePalette.brandAmber : NovelScorePalette.brandBlue)
                             }
 
                             Text(minimizedTrackLabel)
@@ -548,39 +550,48 @@ private struct AmbientSoundtrackBar: View {
         HStack(spacing: 12) {
             Button(action: onOpenSoundtrack) {
                 HStack(spacing: 10) {
-                    if appState.isAnalyzingChapter {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else if let mood = appState.activeChapterSoundtrack?.mood.primaryMood {
-                        Image(systemName: mood.sfSymbol)
-                            .foregroundStyle(.tint)
-                            .frame(width: 24)
-                    } else {
-                        Image(systemName: "waveform")
-                            .foregroundStyle(.secondary)
-                            .frame(width: 24)
+                    ZStack {
+                        Circle()
+                            .fill(NovelScorePalette.blueContainer)
+                            .frame(width: 38, height: 38)
+
+                        if appState.isAnalyzingChapter {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else if appState.playbackState.isPlaying {
+                            MaterialWaveformBars(isAnimating: true, barCount: 4)
+                        } else if let mood = appState.activeChapterSoundtrack?.mood.primaryMood {
+                            Image(systemName: mood.sfSymbol)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(NovelScorePalette.onBlueContainer)
+                        } else {
+                            Image(systemName: "waveform")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(NovelScorePalette.onBlueContainer)
+                        }
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
                         if let track = appState.playbackState.currentTrack ?? appState.activeChapterSoundtrack?.selectedTrack {
                             Text(track.title)
                                 .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(NovelScorePalette.inkPrimary)
                                 .lineLimit(1)
                             if let attribution = track.attribution {
                                 Text("\(attribution.composer) (\(attribution.sourceName)) • \(attribution.licenseName)")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(NovelScorePalette.inkSecondary)
                                     .lineLimit(1)
                             } else {
                                 Text(track.artist)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(NovelScorePalette.inkSecondary)
                                     .lineLimit(1)
                             }
                         } else {
                             Text(appState.isAnalyzingChapter ? "Analyzing chapter mood..." : "Tap to choose soundtrack")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(NovelScorePalette.inkSecondary)
                         }
                     }
                 }
@@ -592,23 +603,33 @@ private struct AmbientSoundtrackBar: View {
                 Task { await appState.togglePlayPause() }
             } label: {
                 Image(systemName: appState.playbackState.isPlaying ? "pause.fill" : "play.fill")
-                    .font(.title3)
-                    .frame(width: 36, height: 36)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 38, height: 38)
+                    .background(NovelScorePalette.brandBlue, in: Circle())
             }
+            .buttonStyle(.plain)
 
             Button {
                 Task { await appState.playNextCandidateTrack() }
             } label: {
                 Image(systemName: "forward.fill")
-                    .font(.subheadline)
-                    .frame(width: 32, height: 32)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(NovelScorePalette.inkPrimary)
+                    .frame(width: 34, height: 34)
+                    .background(NovelScorePalette.surfaceSubtle, in: Circle())
             }
+            .buttonStyle(.plain)
             .disabled((appState.activeChapterSoundtrack?.tracks.count ?? 0) < 2)
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
+        .background(NovelScorePalette.surfaceCard, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .stroke(NovelScorePalette.surfaceBorder, lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.10), radius: 14, y: 5)
     }
 }
 
@@ -653,20 +674,23 @@ private struct ChapterListSheet: View {
                                     Spacer()
 
                                     if let mood = appState.activeBook?.cachedSoundtracks[chapter.id]?.mood.primaryMood {
-                                        Label(mood.displayName, systemImage: mood.sfSymbol)
-                                            .font(.caption2)
-                                            .padding(.horizontal, 8)
-                                            .padding(.vertical, 4)
-                                            .background(.thinMaterial, in: Capsule())
+                                        MaterialTonalPill(
+                                            title: mood.displayName,
+                                            systemImage: mood.sfSymbol,
+                                            backgroundColor: NovelScorePalette.blueContainer,
+                                            foregroundColor: NovelScorePalette.onBlueContainer
+                                        )
                                     }
                                 }
                             }
                             .tint(.primary)
                             .id(index)
-                            .listRowBackground(isCurrent ? Color.accentColor.opacity(0.14) : nil)
+                            .listRowBackground(isCurrent ? NovelScorePalette.blueContainer.opacity(0.6) : nil)
                         }
                     }
                 }
+                .scrollContentBackground(.hidden)
+                .background(NovelScorePalette.surfaceBackground)
                 .onAppear {
                     let target = appState.activeChapterIndex
                     DispatchQueue.main.async {
@@ -729,6 +753,8 @@ private struct ReaderAppearanceSheet: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(NovelScorePalette.surfaceBackground)
             .navigationTitle("Appearance")
             .navigationBarTitleDisplayMode(.inline)
         }
