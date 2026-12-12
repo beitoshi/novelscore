@@ -70,7 +70,7 @@ public struct SoundtrackCoordinator: Sendable {
             progress?(index + 1, total)
 
             let soundtrack: ChapterSoundtrack
-            if let cached = existingSoundtracks[chapter.id], !cached.tracks.isEmpty {
+            if let cached = existingSoundtracks[chapter.id], cached.matchesProvider(provider.id) {
                 soundtrack = cached
             } else {
                 soundtrack = try await prepareSoundtrack(
