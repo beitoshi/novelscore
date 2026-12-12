@@ -18,7 +18,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #131417;
     --surface: #1E2025;
     --surface-subtle: #282A30;
@@ -36,6 +36,25 @@
     --on-green: #A8DAB5;
     --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #131417;
+  --surface: #1E2025;
+  --surface-subtle: #282A30;
+  --border: #2F323A;
+  --ink: #E8EAED;
+  --ink-secondary: #9AA0A6;
+  --blue: #8AB4F8;
+  --blue-container: #1B2D48;
+  --on-blue: #D2E3FC;
+  --amber: #FDD663;
+  --amber-container: #3B2E12;
+  --on-amber: #FDE293;
+  --green: #81C995;
+  --green-container: #163622;
+  --on-green: #A8DAB5;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -145,6 +164,47 @@ a:hover {
 .nav-pill.active {
   background: var(--blue-container);
   color: var(--on-blue);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-subtle);
+}
+
+.banner-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .banner-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .banner-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .banner-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .banner-dark {
+  display: block;
 }
 
 /* Hero & Cards */

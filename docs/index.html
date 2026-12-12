@@ -6,6 +6,7 @@
   <title>NovelScore — Chapter-Aware Soundtracks for Your EPUBs</title>
   <meta name="description" content="NovelScore is an iOS EPUB reader that analyzes each chapter's mood on-device and plays matching background music from a built-in 30-track royalty-free library or Spotify." />
   <link rel="stylesheet" href="./styles.css" />
+  <script src="./theme.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,16 +20,14 @@
         <a class="nav-pill" href="./privacy.html">Privacy Policy</a>
         <a class="nav-pill" href="./support.html">Support</a>
         <a class="nav-pill" href="https://github.com/beitoshi/novelscore" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./banner-dark.png" />
-      <source media="(prefers-color-scheme: light)" srcset="./banner.png" />
-      <img class="hero-banner" src="./banner.png" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
-    </picture>
+    <img class="hero-banner banner-light" src="./banner.png" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
+    <img class="hero-banner banner-dark" src="./banner-dark.png" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
 
     <section class="card">
       <h1 class="page-title">Read with a soundtrack that moves with the story.</h1>
