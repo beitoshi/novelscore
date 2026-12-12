@@ -204,7 +204,9 @@ final class AppState {
     let spotifyAuthManager: SpotifyAuthManager
     private let spotifyClient: SpotifyWebAPIClient
     private let builtInProvider = BuiltInAudioProvider()
+    private let prefetcher = SoundtrackPrefetcher()
     private var chapterSwitchTask: Task<Void, Never>?
+    private var prefetchScheduleTask: Task<Void, Never>?
     private var foregroundSyncTask: Task<Void, Never>?
     private var didRecentlyWakeSpotify = false
 
@@ -317,6 +319,7 @@ final class AppState {
     }
 
     func deleteBook(_ book: StoredBook) async {
+        cancelPrefetch()
         books.removeAll { $0.id == book.id }
         await libraryStore.deleteBook(book)
         await libraryStore.saveBooks(books)
@@ -327,6 +330,9 @@ final class AppState {
     }
 
     func openBook(_ book: StoredBook, preloaded: ParsedBook? = nil) {
+        if activeBookID != book.id {
+            cancelPrefetch()
+        }
         activeBookID = book.id
         activeChapterIndex = book.lastChapterIndex
         if let preloaded {
@@ -366,8 +372,11 @@ final class AppState {
 
     func scheduleChapterSoundtrack(autoPlay: Bool) {
         chapterSwitchTask?.cancel()
+        prefetchScheduleTask?.cancel()
+        let isCached = !(activeChapterSoundtrack?.tracks.isEmpty ?? true)
+        let delayMs: Int = isCached ? 220 : 900
         chapterSwitchTask = Task {
-            try? await Task.sleep(for: .milliseconds(900))
+            try? await Task.sleep(for: .milliseconds(delayMs))
             guard !Task.isCancelled else { return }
             await prepareAndOptionallyPlayCurrentChapter(autoPlay: autoPlay)
         }
@@ -376,15 +385,31 @@ final class AppState {
     func prepareAndOptionallyPlayCurrentChapter(autoPlay: Bool, forceRefresh: Bool = false, customQuery: String? = nil) async {
         guard let book = activeBook, let parsed = activeParsedBook, let chapter = activeChapter else { return }
 
-        if !forceRefresh, let cached = book.cachedSoundtracks[chapter.id], !cached.tracks.isEmpty {
+        let normalizedCustomQuery = customQuery?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let isDefaultRequest = !forceRefresh && (normalizedCustomQuery?.isEmpty ?? true)
+
+        if isDefaultRequest, let cached = book.cachedSoundtracks[chapter.id], !cached.tracks.isEmpty {
             if autoPlay {
                 await playSoundtrack(cached, loop: book.musicPreference.loopChapterMusic)
             }
+            scheduleNextChapterPrefetch()
             return
         }
 
         isAnalyzingChapter = true
         defer { isAnalyzingChapter = false }
+
+        if isDefaultRequest {
+            let key = prefetchKey(for: book, chapter: chapter)
+            if let prefetched = await prefetcher.awaitInFlight(for: key), !prefetched.tracks.isEmpty {
+                updateActiveBook { $0.cachedSoundtracks[chapter.id] = prefetched }
+                if autoPlay {
+                    await playSoundtrack(prefetched, loop: book.musicPreference.loopChapterMusic)
+                }
+                scheduleNextChapterPrefetch()
+                return
+            }
+        }
 
         let tone: BookToneProfile
         if let existingTone = book.bookTone {
@@ -408,6 +433,9 @@ final class AppState {
             updateActiveBook { $0.cachedSoundtracks[chapter.id] = soundtrack }
             if autoPlay {
                 await playSoundtrack(soundtrack, loop: book.musicPreference.loopChapterMusic)
+            }
+            if normalizedCustomQuery?.isEmpty ?? true {
+                scheduleNextChapterPrefetch()
             }
         } catch {
             handleMusicError(error)
@@ -483,6 +511,7 @@ final class AppState {
     }
 
     func setDefaultVibeMode(_ mode: MusicVibeMode) {
+        cancelPrefetch()
         defaultVibeMode = mode
         for index in books.indices {
             books[index].musicPreference.vibeMode = mode
@@ -499,6 +528,7 @@ final class AppState {
     }
 
     func setDefaultInstrumentalOnly(_ instrumental: Bool) {
+        cancelPrefetch()
         defaultInstrumentalOnly = instrumental
         for index in books.indices {
             books[index].musicPreference.instrumentalOnly = instrumental
@@ -526,6 +556,7 @@ final class AppState {
         let newVibe = activeBook?.musicPreference.vibeMode
         let newInstrumental = activeBook?.musicPreference.instrumentalOnly
         if newVibe != oldVibe || newInstrumental != oldInstrumental {
+            cancelPrefetch()
             let autoPlay = activeBook?.musicPreference.autoSwitchOnChapterChange ?? true
             Task {
                 await prepareAndOptionallyPlayCurrentChapter(autoPlay: autoPlay, forceRefresh: true)
@@ -586,6 +617,7 @@ final class AppState {
     // MARK: - Spotify Auth
 
     func connectSpotify() async {
+        cancelPrefetch()
         await spotifyAuthManager.updateClientID(spotifyClientID)
         do {
             _ = try await authSessionManager.signIn(using: spotifyAuthManager)
@@ -598,6 +630,7 @@ final class AppState {
     }
 
     func disconnectSpotify() {
+        cancelPrefetch()
         Task {
             try? await spotifyAuthManager.signOut()
         }
@@ -614,6 +647,108 @@ final class AppState {
     }
 
     // MARK: - Private Helpers
+
+    private func prefetchKey(for book: StoredBook, chapter: Chapter) -> SoundtrackPrefetcher.RequestKey {
+        SoundtrackPrefetcher.RequestKey(
+            bookID: book.id,
+            chapterID: chapter.id,
+            vibeMode: book.musicPreference.vibeMode,
+            instrumentalOnly: book.musicPreference.instrumentalOnly,
+            providerID: activeProvider.id
+        )
+    }
+
+    private func cancelPrefetch() {
+        prefetchScheduleTask?.cancel()
+        prefetchScheduleTask = nil
+        Task {
+            await prefetcher.cancelAll()
+        }
+    }
+
+    private func scheduleNextChapterPrefetch() {
+        prefetchScheduleTask?.cancel()
+
+        let nextIndex = activeChapterIndex + 1
+        guard let book = activeBook,
+              let parsed = activeParsedBook,
+              parsed.chapters.indices.contains(nextIndex),
+              book.bookTone != nil else {
+            return
+        }
+
+        let nextChapter = parsed.chapters[nextIndex]
+        let isAlreadyCached = !(book.cachedSoundtracks[nextChapter.id]?.tracks.isEmpty ?? true)
+        let thermalState = ProcessInfo.processInfo.thermalState
+        let isThermalConstrained = (thermalState == .serious || thermalState == .critical)
+        guard SoundtrackPrefetcher.shouldPrefetch(
+            isLowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled,
+            isThermalConstrained: isThermalConstrained,
+            isAlreadyCached: isAlreadyCached
+        ) else {
+            return
+        }
+
+        let targetBookID = book.id
+        prefetchScheduleTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard !Task.isCancelled, let self else { return }
+
+            guard let currentBook = self.activeBook,
+                  currentBook.id == targetBookID,
+                  let currentParsed = self.activeParsedBook,
+                  self.activeChapterIndex + 1 == nextIndex,
+                  currentParsed.chapters.indices.contains(nextIndex),
+                  let tone = currentBook.bookTone else {
+                return
+            }
+
+            let targetChapter = currentParsed.chapters[nextIndex]
+            let stillCached = !(currentBook.cachedSoundtracks[targetChapter.id]?.tracks.isEmpty ?? true)
+            let currentThermal = ProcessInfo.processInfo.thermalState
+            guard SoundtrackPrefetcher.shouldPrefetch(
+                isLowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled,
+                isThermalConstrained: currentThermal == .serious || currentThermal == .critical,
+                isAlreadyCached: stillCached
+            ) else {
+                return
+            }
+
+            let key = self.prefetchKey(for: currentBook, chapter: targetChapter)
+            let usedIDs = Set(currentBook.cachedSoundtracks.values.compactMap { $0.selectedTrack?.id })
+            let task = await self.prefetcher.startPrefetch(
+                key: key,
+                chapter: targetChapter,
+                bookTone: tone,
+                preference: currentBook.musicPreference,
+                usedTrackIDs: usedIDs,
+                analyzer: self.moodAnalyzer,
+                provider: self.activeProvider
+            )
+
+            let result = await task.value
+            guard !Task.isCancelled, let soundtrack = result, !soundtrack.tracks.isEmpty else { return }
+            await self.prefetcher.clearIfMatching(key)
+
+            guard let bookIdx = self.books.firstIndex(where: { $0.id == targetBookID }) else { return }
+            let latestBook = self.books[bookIdx]
+            guard latestBook.musicPreference.vibeMode == key.vibeMode,
+                  latestBook.musicPreference.instrumentalOnly == key.instrumentalOnly,
+                  self.activeProvider.id == key.providerID else {
+                return
+            }
+            if let existing = latestBook.cachedSoundtracks[targetChapter.id],
+               existing.isUserPinned || !existing.tracks.isEmpty {
+                return
+            }
+
+            self.books[bookIdx].cachedSoundtracks[targetChapter.id] = soundtrack
+            let snapshot = self.books
+            Task {
+                await self.libraryStore.saveBooks(snapshot)
+            }
+        }
+    }
 
     private func playSoundtrack(_ soundtrack: ChapterSoundtrack, loop: Bool) async {
         guard let track = soundtrack.selectedTrack else { return }
