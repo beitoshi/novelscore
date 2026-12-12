@@ -233,27 +233,6 @@ a:hover {
   }
 }
 
-.banner-dark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .banner-light {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .banner-dark {
-    display: block;
-  }
-}
-
-:root[data-theme="dark"] .banner-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .banner-dark {
-  display: block;
-}
-
 /* Hero & Cards */
 main {
   padding: 32px 0 64px;
@@ -266,6 +245,27 @@ main {
   box-shadow: var(--shadow);
   display: block;
   margin-bottom: 28px;
+}
+
+.hero-banner.banner-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-banner.banner-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .hero-banner.banner-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .hero-banner.banner-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .hero-banner.banner-dark {
+  display: block;
 }
 
 .card {
