@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — NovelScore</title>
+  <meta name="description" content="NovelScore Privacy Policy: on-device EPUB reading and mood analysis with zero personal data collection." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>NovelScore</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-pill" href="./index.html">Overview</a>
+        <a class="nav-pill active" href="./privacy.html">Privacy Policy</a>
+        <a class="nav-pill" href="./support.html">Support</a>
+        <a class="nav-pill" href="https://github.com/beitoshi/novelscore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h1 class="page-title">Privacy Policy</h1>
+      <p class="meta-date">Effective Date: December 12, 2026</p>
+
+      <div class="pill-row">
+        <span class="pill pill-green"><span class="dot"></span>Data Not Collected</span>
+        <span class="pill pill-blue"><span class="dot"></span>100% On-Device Analysis</span>
+      </div>
+
+      <h2>1. Summary</h2>
+      <p>
+        NovelScore is designed from the ground up for private reading. We do <strong>not</strong> collect, store, track, sell, or share your personal information, reading history, bookmarks, or book contents. NovelScore has no user accounts, no analytics SDKs, and no advertising trackers.
+      </p>
+
+      <h2>2. EPUB Files &amp; On-Device Mood Analysis</h2>
+      <p>
+        When you import a DRM-free <code>.epub</code> file into NovelScore:
+      </p>
+      <ul>
+        <li>Your books, reading progress, appearance settings, and chapter soundtrack selections are stored exclusively in your device's local app sandbox.</li>
+        <li>Chapter text is analyzed strictly on-device using Apple's local frameworks (<code>FoundationModels</code> when available, or <code>NaturalLanguage</code>). No chapter text or book metadata is ever transmitted to our servers or third-party AI APIs.</li>
+      </ul>
+
+      <h2>3. Built-In Soundtrack Library</h2>
+      <p>
+        NovelScore bundles 30 royalty-free audio tracks directly inside the app. Using the Built-In Library plays audio locally on your device with zero network requests.
+      </p>
+
+      <h2>4. Optional Spotify Integration</h2>
+      <p>
+        Spotify integration is completely optional and disabled by default. If you choose to enter your own Spotify Developer Client ID and connect your Spotify account via OAuth 2.0 PKCE:
+      </p>
+      <ul>
+        <li>Authentication occurs directly between your device and Spotify.</li>
+        <li>Your Spotify OAuth tokens are stored locally in the iOS Keychain on your device and are never sent to us.</li>
+        <li>Track search, playback control, and playlist export requests are sent directly from your device to Spotify's Web API and are governed by <a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener">Spotify's Privacy Policy</a>.</li>
+        <li>You can disconnect Spotify and delete stored tokens at any time from <strong>Settings → Disconnect</strong>.</li>
+      </ul>
+
+      <h2>5. Children's Privacy</h2>
+      <p>
+        NovelScore does not collect personal information from anyone, including children under the age of 13.
+      </p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>
+        If we update this Privacy Policy in a future version of NovelScore, the updated policy and effective date will be posted on this page.
+      </p>
+
+      <h2>7. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy, please reach out via our <a href="./support.html">Support page</a> or open an issue on <a href="https://github.com/beitoshi/novelscore/issues" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>NovelScore for iOS</span>
+      <span>
+        <a href="./index.html">Overview</a> ·
+        <a href="./support.html">Support</a> ·
+        <a href="https://github.com/beitoshi/novelscore" target="_blank" rel="noopener">GitHub</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

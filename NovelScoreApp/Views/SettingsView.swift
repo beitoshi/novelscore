@@ -4,38 +4,13 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppState.self) private var appState
     @Environment(\.dismiss) private var dismiss
+    @State private var showSpotifySetup = false
 
     var body: some View {
         @Bindable var state = appState
 
         NavigationStack {
             Form {
-                Section("Spotify Integration") {
-                    TextField("Spotify Client ID", text: $state.spotifyClientID)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-
-                    if appState.isSpotifyConnected {
-                        HStack {
-                            Label("Connected to Spotify", systemImage: "checkmark.circle.fill")
-                                .foregroundStyle(.green)
-                            Spacer()
-                            Button("Disconnect", role: .destructive) {
-                                appState.disconnectSpotify()
-                            }
-                        }
-                    } else {
-                        Button {
-                            Task { await appState.connectSpotify() }
-                        } label: {
-                            Label("Connect Spotify (OAuth PKCE)", systemImage: "music.note")
-                        }
-                        .disabled(appState.spotifyClientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    }
-
-                    Toggle("Use Built-In Library (No Sign-In)", isOn: $state.useDemoMusicMode)
-                }
-
                 Section {
                     ForEach(MusicVibeMode.allCases) { mode in
                         Button {
@@ -81,14 +56,7 @@ struct SettingsView: View {
                     Text("Controls the mood and intensity of background music across your books. Changing this updates unpinned chapters while keeping any tracks you've manually pinned.")
                 }
 
-                Section("On-Device Mood Engine") {
-                    LabeledContent("Active Engine", value: appState.moodAnalyzer.activeEngineName)
-                    Text("Chapter text is analyzed locally on your device. No book content is ever sent to external AI servers.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Music Providers") {
+                Section("Music Source & Credits") {
                     HStack {
                         Text("Built-In Library")
                         Spacer()
@@ -99,26 +67,57 @@ struct SettingsView: View {
                             foregroundColor: NovelScorePalette.onBlueContainer
                         )
                     }
-                    HStack {
-                        Text("Spotify")
-                        Spacer()
-                        MaterialTonalPill(
-                            title: appState.isSpotifyConnected ? "Connected" : "Not Connected",
-                            dotColor: appState.isSpotifyConnected ? NovelScorePalette.brandGreen : NovelScorePalette.inkSecondary,
-                            backgroundColor: appState.isSpotifyConnected ? NovelScorePalette.greenContainer : NovelScorePalette.surfaceSubtle,
-                            foregroundColor: appState.isSpotifyConnected ? NovelScorePalette.onGreenContainer : NovelScorePalette.inkSecondary
-                        )
-                    }
-                    LabeledContent("Apple Music (MusicKit)", value: "Planned")
-                        .foregroundStyle(.secondary)
+
+                    Toggle("Use Built-In Library (No Sign-In)", isOn: $state.useDemoMusicMode)
+
                     NavigationLink("Music Credits & Licenses") {
                         MusicCreditsView()
                     }
                 }
 
-                Section("Spotify Setup Notes") {
-                    Text("Register an app in the Spotify Developer Dashboard with Redirect URI: novelscore://spotify-callback. Spotify Development Mode requires a Spotify Premium account.")
+                Section("On-Device Mood Engine") {
+                    LabeledContent("Active Engine", value: appState.moodAnalyzer.activeEngineName)
+                    Text("Chapter text is analyzed locally on your device. No book content is ever sent to external AI servers.")
                         .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Advanced Integrations") {
+                    DisclosureGroup("Spotify (Optional)", isExpanded: $showSpotifySetup) {
+                        HStack {
+                            Text("Status")
+                            Spacer()
+                            MaterialTonalPill(
+                                title: appState.isSpotifyConnected ? "Connected" : "Not Connected",
+                                dotColor: appState.isSpotifyConnected ? NovelScorePalette.brandGreen : NovelScorePalette.inkSecondary,
+                                backgroundColor: appState.isSpotifyConnected ? NovelScorePalette.greenContainer : NovelScorePalette.surfaceSubtle,
+                                foregroundColor: appState.isSpotifyConnected ? NovelScorePalette.onGreenContainer : NovelScorePalette.inkSecondary
+                            )
+                        }
+
+                        TextField("Spotify Client ID", text: $state.spotifyClientID)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+
+                        if appState.isSpotifyConnected {
+                            Button("Disconnect Spotify", role: .destructive) {
+                                appState.disconnectSpotify()
+                            }
+                        } else {
+                            Button {
+                                Task { await appState.connectSpotify() }
+                            } label: {
+                                Label("Connect Spotify (OAuth PKCE)", systemImage: "music.note")
+                            }
+                            .disabled(appState.spotifyClientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        }
+
+                        Text("Optional: register an app in the Spotify Developer Dashboard with Redirect URI novelscore://spotify-callback (Spotify Premium required).")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    LabeledContent("Apple Music (MusicKit)", value: "Planned")
                         .foregroundStyle(.secondary)
                 }
             }
@@ -126,6 +125,11 @@ struct SettingsView: View {
             .background(NovelScorePalette.surfaceBackground)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                if appState.isSpotifyConnected {
+                    showSpotifySetup = true
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
