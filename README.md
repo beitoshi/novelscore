@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="docs/banner.png" width="100%" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/banner.png" />
+    <img src="docs/banner.png" width="100%" alt="NovelScore — Chapter-aware soundtracks for your EPUBs" />
+  </picture>
 </p>
 
 <p align="center">
