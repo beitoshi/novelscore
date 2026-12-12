@@ -249,11 +249,12 @@ final class AppState {
         }
     }
 
+    var isUsingSpotify: Bool {
+        isSpotifyConnected && !useDemoMusicMode
+    }
+
     var activeProvider: MusicProvider {
-        if isSpotifyConnected && !useDemoMusicMode {
-            return spotifyClient
-        }
-        return builtInProvider
+        isUsingSpotify ? spotifyClient : builtInProvider
     }
 
     var activeBook: StoredBook? {
@@ -270,23 +271,62 @@ final class AppState {
     }
 
     var activeChapterSoundtrack: ChapterSoundtrack? {
-        guard let chapter = activeChapter else { return nil }
-        return activeBook?.cachedSoundtracks[chapter.id]
+        guard let chapter = activeChapter,
+              let soundtrack = activeBook?.cachedSoundtracks[chapter.id],
+              soundtrack.matchesProvider(activeProvider.id) else {
+            return nil
+        }
+        return soundtrack
     }
 
     func bootstrap() async {
         let loadedBooks = await libraryStore.loadBooks()
         let spotifyConnected = await spotifyAuthManager.isAuthenticated()
+        let hasExplicitMusicSourcePreference = UserDefaults.standard.object(forKey: "useDemoMusicMode") != nil
         withAnimation(.easeInOut(duration: 0.25)) {
             books = loadedBooks
             isSpotifyConnected = spotifyConnected
-            if spotifyConnected {
+            if spotifyConnected && !hasExplicitMusicSourcePreference {
                 useDemoMusicMode = false
             }
             isLoadingLibrary = false
         }
-        if spotifyConnected {
+        if isUsingSpotify {
             await syncPlaybackState()
+        }
+    }
+
+    func setUseDemoMusicMode(_ useBuiltIn: Bool) {
+        guard useDemoMusicMode != useBuiltIn else { return }
+        let previousProvider = activeProvider
+        let wasPlaying = playbackState.isPlaying
+
+        chapterSwitchTask?.cancel()
+        chapterSwitchTask = nil
+        foregroundSyncTask?.cancel()
+        foregroundSyncTask = nil
+        cancelPrefetch()
+
+        useDemoMusicMode = useBuiltIn
+        wakeSpotifyURI = nil
+        didRecentlyWakeSpotify = false
+        statusBanner = nil
+        playbackState = MusicPlaybackState()
+
+        if wasPlaying {
+            Task {
+                try? await previousProvider.pause()
+            }
+        }
+
+        if isUsingSpotify {
+            Task {
+                await syncPlaybackState()
+            }
+        }
+
+        if let book = activeBook {
+            scheduleChapterSoundtrack(autoPlay: book.musicPreference.autoSwitchOnChapterChange)
         }
     }
 
@@ -330,6 +370,10 @@ final class AppState {
     }
 
     func openBook(_ book: StoredBook, preloaded: ParsedBook? = nil) {
+        if !isUsingSpotify {
+            wakeSpotifyURI = nil
+            didRecentlyWakeSpotify = false
+        }
         if activeBookID != book.id {
             cancelPrefetch()
         }
@@ -384,11 +428,14 @@ final class AppState {
 
     func prepareAndOptionallyPlayCurrentChapter(autoPlay: Bool, forceRefresh: Bool = false, customQuery: String? = nil) async {
         guard let book = activeBook, let parsed = activeParsedBook, let chapter = activeChapter else { return }
+        let provider = activeProvider
 
         let normalizedCustomQuery = customQuery?.trimmingCharacters(in: .whitespacesAndNewlines)
         let isDefaultRequest = !forceRefresh && (normalizedCustomQuery?.isEmpty ?? true)
 
-        if isDefaultRequest, let cached = book.cachedSoundtracks[chapter.id], !cached.tracks.isEmpty {
+        if isDefaultRequest,
+           let cached = book.cachedSoundtracks[chapter.id],
+           cached.matchesProvider(provider.id) {
             if autoPlay {
                 await playSoundtrack(cached, loop: book.musicPreference.loopChapterMusic)
             }
@@ -401,7 +448,10 @@ final class AppState {
 
         if isDefaultRequest {
             let key = prefetchKey(for: book, chapter: chapter)
-            if let prefetched = await prefetcher.awaitInFlight(for: key), !prefetched.tracks.isEmpty {
+            if let prefetched = await prefetcher.awaitInFlight(for: key),
+               !Task.isCancelled,
+               activeProvider.id == provider.id,
+               prefetched.matchesProvider(provider.id) {
                 updateActiveBook { $0.cachedSoundtracks[chapter.id] = prefetched }
                 if autoPlay {
                     await playSoundtrack(prefetched, loop: book.musicPreference.loopChapterMusic)
@@ -419,8 +469,12 @@ final class AppState {
             updateActiveBook { $0.bookTone = tone }
         }
 
-        let usedIDs = Set(book.cachedSoundtracks.values.compactMap { $0.selectedTrack?.id })
-        let coordinator = SoundtrackCoordinator(analyzer: moodAnalyzer, provider: activeProvider)
+        let usedIDs = Set(
+            book.cachedSoundtracks.values
+                .filter { $0.matchesProvider(provider.id) }
+                .compactMap { $0.selectedTrack?.id }
+        )
+        let coordinator = SoundtrackCoordinator(analyzer: moodAnalyzer, provider: provider)
 
         do {
             let soundtrack = try await coordinator.prepareSoundtrack(
@@ -430,6 +484,7 @@ final class AppState {
                 usedTrackIDs: usedIDs,
                 customQuery: customQuery
             )
+            guard !Task.isCancelled, activeProvider.id == provider.id else { return }
             updateActiveBook { $0.cachedSoundtracks[chapter.id] = soundtrack }
             if autoPlay {
                 await playSoundtrack(soundtrack, loop: book.musicPreference.loopChapterMusic)
@@ -438,6 +493,7 @@ final class AppState {
                 scheduleNextChapterPrefetch()
             }
         } catch {
+            guard !Task.isCancelled, activeProvider.id == provider.id else { return }
             handleMusicError(error)
         }
     }
@@ -447,8 +503,10 @@ final class AppState {
     }
 
     func togglePlayPause() async {
-        if isSpotifyConnected && !useDemoMusicMode,
-           let live = try? await activeProvider.fetchPlaybackState() {
+        let provider = activeProvider
+        if isUsingSpotify,
+           let live = try? await provider.fetchPlaybackState() {
+            guard activeProvider.id == provider.id else { return }
             playbackState = live
             if live.isPlaying || live.activeDeviceName != nil {
                 wakeSpotifyURI = nil
@@ -457,22 +515,27 @@ final class AppState {
 
         do {
             if playbackState.isPlaying {
-                try await activeProvider.pause()
+                try await provider.pause()
+                guard activeProvider.id == provider.id else { return }
                 playbackState.isPlaying = false
-            } else if playbackState.currentTrack != nil {
-                try await activeProvider.resume()
+            } else if let currentTrack = playbackState.currentTrack,
+                      currentTrack.providerID == provider.id {
+                try await provider.resume()
+                guard activeProvider.id == provider.id else { return }
                 playbackState.isPlaying = true
             } else {
                 await playCurrentChapter()
             }
         } catch {
+            guard activeProvider.id == provider.id else { return }
             handleMusicError(error)
         }
     }
 
     func syncPlaybackState() async {
-        guard isSpotifyConnected && !useDemoMusicMode else { return }
+        guard isUsingSpotify else { return }
         guard let state = try? await activeProvider.fetchPlaybackState() else { return }
+        guard isUsingSpotify else { return }
         playbackState = state
         if state.isPlaying || state.activeDeviceName != nil {
             wakeSpotifyURI = nil
@@ -495,7 +558,7 @@ final class AppState {
 
     func selectTrack(at index: Int) async {
         guard let chapter = activeChapter,
-              var soundtrack = activeBook?.cachedSoundtracks[chapter.id],
+              var soundtrack = activeChapterSoundtrack,
               soundtrack.tracks.indices.contains(index) else { return }
 
         soundtrack.selectedTrackIndex = index
@@ -617,30 +680,55 @@ final class AppState {
     // MARK: - Spotify Auth
 
     func connectSpotify() async {
+        let previousProvider = activeProvider
+        let wasPlaying = playbackState.isPlaying
+
+        chapterSwitchTask?.cancel()
+        chapterSwitchTask = nil
+        foregroundSyncTask?.cancel()
+        foregroundSyncTask = nil
         cancelPrefetch()
+
         await spotifyAuthManager.updateClientID(spotifyClientID)
         do {
             _ = try await authSessionManager.signIn(using: spotifyAuthManager)
+            if wasPlaying {
+                try? await previousProvider.pause()
+            }
             isSpotifyConnected = true
             useDemoMusicMode = false
+            wakeSpotifyURI = nil
+            didRecentlyWakeSpotify = false
+            playbackState = MusicPlaybackState()
             statusBanner = "Connected to Spotify."
+            await syncPlaybackState()
         } catch {
             statusBanner = error.localizedDescription
         }
     }
 
     func disconnectSpotify() {
+        chapterSwitchTask?.cancel()
+        chapterSwitchTask = nil
+        foregroundSyncTask?.cancel()
+        foregroundSyncTask = nil
         cancelPrefetch()
         Task {
             try? await spotifyAuthManager.signOut()
         }
         isSpotifyConnected = false
         useDemoMusicMode = true
+        wakeSpotifyURI = nil
+        didRecentlyWakeSpotify = false
+        statusBanner = nil
         playbackState = MusicPlaybackState()
     }
 
     func wakeSpotify(uri: String) {
-        guard let url = activeProvider.wakeUpURL(for: uri) else { return }
+        guard isUsingSpotify, let url = activeProvider.wakeUpURL(for: uri) else {
+            wakeSpotifyURI = nil
+            return
+        }
         didRecentlyWakeSpotify = true
         UIApplication.shared.open(url)
         wakeSpotifyURI = nil
@@ -678,7 +766,8 @@ final class AppState {
         }
 
         let nextChapter = parsed.chapters[nextIndex]
-        let isAlreadyCached = !(book.cachedSoundtracks[nextChapter.id]?.tracks.isEmpty ?? true)
+        let activeProviderID = activeProvider.id
+        let isAlreadyCached = book.cachedSoundtracks[nextChapter.id]?.matchesProvider(activeProviderID) ?? false
         let thermalState = ProcessInfo.processInfo.thermalState
         let isThermalConstrained = (thermalState == .serious || thermalState == .critical)
         guard SoundtrackPrefetcher.shouldPrefetch(
@@ -704,7 +793,8 @@ final class AppState {
             }
 
             let targetChapter = currentParsed.chapters[nextIndex]
-            let stillCached = !(currentBook.cachedSoundtracks[targetChapter.id]?.tracks.isEmpty ?? true)
+            let currentProvider = self.activeProvider
+            let stillCached = currentBook.cachedSoundtracks[targetChapter.id]?.matchesProvider(currentProvider.id) ?? false
             let currentThermal = ProcessInfo.processInfo.thermalState
             guard SoundtrackPrefetcher.shouldPrefetch(
                 isLowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled,
@@ -715,7 +805,11 @@ final class AppState {
             }
 
             let key = self.prefetchKey(for: currentBook, chapter: targetChapter)
-            let usedIDs = Set(currentBook.cachedSoundtracks.values.compactMap { $0.selectedTrack?.id })
+            let usedIDs = Set(
+                currentBook.cachedSoundtracks.values
+                    .filter { $0.matchesProvider(currentProvider.id) }
+                    .compactMap { $0.selectedTrack?.id }
+            )
             let task = await self.prefetcher.startPrefetch(
                 key: key,
                 chapter: targetChapter,
@@ -723,7 +817,7 @@ final class AppState {
                 preference: currentBook.musicPreference,
                 usedTrackIDs: usedIDs,
                 analyzer: self.moodAnalyzer,
-                provider: self.activeProvider
+                provider: currentProvider
             )
 
             let result = await task.value
@@ -738,7 +832,8 @@ final class AppState {
                 return
             }
             if let existing = latestBook.cachedSoundtracks[targetChapter.id],
-               existing.isUserPinned || !existing.tracks.isEmpty {
+               existing.matchesProvider(key.providerID),
+               (existing.isUserPinned || !existing.tracks.isEmpty) {
                 return
             }
 
@@ -751,22 +846,26 @@ final class AppState {
     }
 
     private func playSoundtrack(_ soundtrack: ChapterSoundtrack, loop: Bool) async {
-        guard let track = soundtrack.selectedTrack else { return }
+        let provider = activeProvider
+        guard soundtrack.matchesProvider(provider.id),
+              let track = soundtrack.selectedTrack else { return }
         if playbackState.isPlaying && playbackState.currentTrack?.uri == track.uri {
             return
         }
         let uris = [track.uri] + soundtrack.tracks.filter { $0.id != track.id }.map(\.uri)
         do {
-            try await activeProvider.play(trackURIs: uris, loopContext: loop)
+            try await provider.play(trackURIs: uris, loopContext: loop)
+            guard !Task.isCancelled, activeProvider.id == provider.id else { return }
             wakeSpotifyURI = nil
             playbackState = MusicPlaybackState(
                 isPlaying: true,
                 currentTrack: track,
                 progressMs: 0,
                 durationMs: track.durationMs,
-                activeDeviceName: activeProvider.displayName
+                activeDeviceName: provider.displayName
             )
         } catch {
+            guard !Task.isCancelled, activeProvider.id == provider.id else { return }
             handleMusicError(error)
         }
     }
@@ -774,7 +873,7 @@ final class AppState {
     private func handleMusicError(_ error: Error) {
         if let providerError = error as? MusicProviderError {
             if case .noActiveDevice(let uri) = providerError {
-                wakeSpotifyURI = uri
+                wakeSpotifyURI = isUsingSpotify ? uri : nil
             }
             statusBanner = providerError.localizedDescription
         } else {

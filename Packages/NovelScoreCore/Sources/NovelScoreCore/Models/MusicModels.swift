@@ -89,6 +89,11 @@ public struct ChapterSoundtrack: Codable, Sendable, Equatable {
         }
         return tracks[selectedTrackIndex]
     }
+
+    public func matchesProvider(_ providerID: String) -> Bool {
+        guard !tracks.isEmpty else { return false }
+        return tracks.allSatisfy { $0.providerID == providerID }
+    }
 }
 
 public struct MusicPlaybackState: Sendable, Equatable {

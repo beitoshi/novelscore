@@ -49,7 +49,7 @@ struct LibraryView: View {
                 Button {
                     isSettingsPresented = true
                 } label: {
-                    let isSpotify = appState.isSpotifyConnected && !appState.useDemoMusicMode
+                    let isSpotify = appState.isUsingSpotify
                     MaterialTonalPill(
                         title: isSpotify ? "Spotify" : "Built-In",
                         dotColor: isSpotify ? NovelScorePalette.brandGreen : NovelScorePalette.brandBlue,

@@ -68,7 +68,10 @@ struct SettingsView: View {
                         )
                     }
 
-                    Toggle("Use Built-In Library (No Sign-In)", isOn: $state.useDemoMusicMode)
+                    Toggle("Use Built-In Library (No Sign-In)", isOn: Binding(
+                        get: { appState.useDemoMusicMode },
+                        set: { appState.setUseDemoMusicMode($0) }
+                    ))
 
                     NavigationLink("Music Credits & Licenses") {
                         MusicCreditsView()

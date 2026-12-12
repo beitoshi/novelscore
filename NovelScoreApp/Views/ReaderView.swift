@@ -292,7 +292,7 @@ struct ReaderView: View {
 
     private var expandedBottomOverlay: some View {
         VStack(spacing: 8) {
-            if let wakeURI = appState.wakeSpotifyURI {
+            if appState.isUsingSpotify, let wakeURI = appState.wakeSpotifyURI {
                 Button {
                     appState.wakeSpotify(uri: wakeURI)
                 } label: {
@@ -364,16 +364,17 @@ private struct ReaderTopBar: View {
     let onShowAppearance: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.body.weight(.semibold))
-                    .frame(width: 32, height: 32)
-            }
+        HStack(spacing: 6) {
+            TopBarIconButton(
+                systemName: "chevron.left",
+                accessibilityLabel: "Back",
+                weight: .semibold,
+                action: onBack
+            )
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(bookTitle)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .lineLimit(1)
                 Text(chapterTitle)
                     .font(.caption2)
@@ -382,25 +383,50 @@ private struct ReaderTopBar: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            HStack(spacing: 14) {
-                Button(action: onShowChapters) {
-                    Image(systemName: "list.bullet")
-                }
-                Button(action: onShowPlaylist) {
-                    Image(systemName: "music.note.list")
-                }
-                Button(action: onShowAppearance) {
-                    Image(systemName: "textformat.size")
-                }
+            HStack(spacing: 2) {
+                TopBarIconButton(
+                    systemName: "list.bullet",
+                    accessibilityLabel: "Chapters",
+                    action: onShowChapters
+                )
+                TopBarIconButton(
+                    systemName: "music.note.list",
+                    accessibilityLabel: "Book Playlist",
+                    action: onShowPlaylist
+                )
+                TopBarIconButton(
+                    systemName: "textformat.size",
+                    accessibilityLabel: "Appearance",
+                    action: onShowAppearance
+                )
             }
-            .font(.body)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
         .background(.ultraThinMaterial)
         .overlay(alignment: .bottom) {
             Divider().opacity(0.4)
         }
+    }
+}
+
+private struct TopBarIconButton: View {
+    let systemName: String
+    let accessibilityLabel: String
+    var weight: Font.Weight = .medium
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 17, weight: weight))
+                .foregroundStyle(NovelScorePalette.inkPrimary)
+                .frame(width: 38, height: 38)
+                .background(Color.primary.opacity(0.07), in: Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(accessibilityLabel)
     }
 }
 
@@ -419,7 +445,7 @@ private struct ReaderFooterBar: View {
 
             Spacer(minLength: 8)
 
-            if let wakeURI = appState.wakeSpotifyURI {
+            if appState.isUsingSpotify, let wakeURI = appState.wakeSpotifyURI {
                     Button {
                         appState.wakeSpotify(uri: wakeURI)
                     } label: {
